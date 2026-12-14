@@ -38,9 +38,21 @@
   </header>
 
   <!-- Pinned Active Consultation Deadlines Strip (auto-populated from js/site-data.js) -->
-  <aside class="deadline-strip" id="deadline-strip" aria-label="Active consultation deadlines">
+  <aside class="deadline-strip deadline-strip--urgent" id="deadline-strip" aria-label="Active consultation deadlines">
     <div class="container deadline-strip__inner" id="deadline-strip-content">
-      <p class="deadline-strip__heading">Loading active consultation deadlines&hellip;</p>
+      <p class="deadline-strip__heading">
+        <span class="badge badge--urgent">Active Consultation</span>
+        <span>Upcoming Deadline(s):</span>
+      </p>
+      <ul class="deadline-strip__list">
+        <li>
+          <strong>Eastern Green Link 3 &amp; 4 (EGL 3 / EGL 4, Ref: EN0210003):</strong>
+          Registration to &ldquo;Have your say&rdquo; is now open until
+          <span class="deadline-strip__date">24 January 2027 at 23:59</span> &mdash;
+          <a class="deadline-strip__link" href="https://planninginspectorate.gov.uk" target="_blank" rel="noopener noreferrer">Register at planninginspectorate.gov.uk &#8599;</a>
+        </li>
+      </ul>
+      <a class="deadline-strip__link" href="projects.html">Check all deadlines &rarr;</a>
     </div>
   </aside>
 

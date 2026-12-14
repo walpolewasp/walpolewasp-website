@@ -94,12 +94,42 @@
         stripEl.classList.add("deadline-strip--urgent");
         var itemsHtml = activeProjects
           .map(function (p) {
+            var displayTitle = p.name || "";
+            var hasVerifiedRef =
+              p.pinsReference && p.pinsReference.indexOf("[VERIFY") === -1;
+            if (hasVerifiedRef && displayTitle.indexOf(p.pinsReference) === -1) {
+              if (displayTitle.slice(-1) === ")") {
+                displayTitle =
+                  displayTitle.slice(0, -1) + ", Ref: " + p.pinsReference + ")";
+              } else {
+                displayTitle = displayTitle + " (Ref: " + p.pinsReference + ")";
+              }
+            }
+
+            var summaryPrefix = p.bannerSummary
+              ? escapeHtml(p.bannerSummary) + " "
+              : "";
+
+            var officialLinkHtml = isSafeExternalUrl(p.officialUrl)
+              ? ' &mdash; <a class="deadline-strip__link" href="' +
+                escapeHtml(p.officialUrl.trim()) +
+                '" target="_blank" rel="noopener noreferrer">' +
+                escapeHtml(
+                  p.bannerLinkLabel || p.officialLinkLabel || "Official portal"
+                ) +
+                " &#8599;</a>"
+              : "";
+
             return (
               "<li><strong>" +
-              escapeHtml(p.name) +
-              ':</strong> <span class="deadline-strip__date">' +
+              escapeHtml(displayTitle) +
+              ":</strong> " +
+              summaryPrefix +
+              '<span class="deadline-strip__date">' +
               escapeHtml(p.nextDeadline) +
-              "</span></li>"
+              "</span>" +
+              officialLinkHtml +
+              "</li>"
             );
           })
           .join("");
@@ -112,6 +142,7 @@
           "</ul>" +
           '<a class="deadline-strip__link" href="projects.html">Check all deadlines &rarr;</a>';
       } else {
+        stripEl.classList.remove("deadline-strip--urgent");
         stripContainer.innerHTML =
           '<p class="deadline-strip__heading">' +
           '<span class="badge badge--amber">Monitoring Active</span>' +
