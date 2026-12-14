@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects &amp; Deadlines Tracker — Walpole Alliance For Sensible Planning</title>
+  <meta name="description" content="Filterable tracker of NSIPs and local energy infrastructure proposals affecting the Walpole area of West Norfolk.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand__logo-wrap" aria-hidden="true">
+          <img class="site-brand__logo" src="images/wasp-logo-option-3-fenland-wheat-pylons.jpg" alt="">
+        </span>
+        <span class="site-brand__text">
+          <span class="site-brand__title">Walpole Alliance For Sensible Planning</span>
+          <span class="site-brand__subtitle">West Norfolk Community Infrastructure &amp; Planning Hub</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" aria-current="page">Projects &amp; Deadlines</a></li>
+          <li><a href="how-to-object.html">How to Object</a></li>
+          <li><a href="objection-builder.html">Objection Builder</a></li>
+          <li><a href="evidence.html">Evidence Library</a></li>
+          <li><a href="contact.html">Stay Informed</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Cumulative Monitoring</span>
+        <h1>Projects &amp; Deadlines Tracker</h1>
+        <p class="lead">
+          A central record of major Nationally Significant Infrastructure Projects (NSIPs) and local grid-connected energy schemes affecting the Walpole parishes. Filter by planning stage to see upcoming consultation windows and key local impacts.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="callout callout--amber">
+        <h3>Verify statutory dates before submitting</h3>
+        <p>
+          Entries marked <span class="placeholder-tag">[VERIFY DATE]</span> or <span class="placeholder-tag">[INSERT OFFICIAL LINK]</span> are template placeholders awaiting confirmation of live official publication dates. Always confirm exact closing dates and times directly on the Planning Inspectorate (PINS) or Borough Council portal.
+        </p>
+      </div>
+
+      <!-- Filter & View Controls -->
+      <div class="controls-bar" aria-label="Filter projects by planning status">
+        <div class="filter-group" role="group" aria-label="Status filter">
+          <button type="button" class="filter-btn is-active" data-status-filter="All" aria-pressed="true">
+            All <span class="filter-count"></span>
+          </button>
+          <button type="button" class="filter-btn" data-status-filter="Active Consultation" aria-pressed="false">
+            Active Consultation <span class="filter-count"></span>
+          </button>
+          <button type="button" class="filter-btn" data-status-filter="Pre-Application" aria-pressed="false">
+            Pre-Application <span class="filter-count"></span>
+          </button>
+          <button type="button" class="filter-btn" data-status-filter="Examination" aria-pressed="false">
+            Examination <span class="filter-count"></span>
+          </button>
+          <button type="button" class="filter-btn" data-status-filter="Decided" aria-pressed="false">
+            Decided / Withdrawn <span class="filter-count"></span>
+          </button>
+        </div>
+
+        <div class="view-toggle" role="group" aria-label="Display layout">
+          <button type="button" data-view-mode="table" aria-pressed="true">Table View</button>
+          <button type="button" data-view-mode="cards" aria-pressed="false">Card View</button>
+        </div>
+      </div>
+
+      <p class="small-text text-muted" id="projects-result-count" aria-live="polite" style="margin-bottom:1rem;"></p>
+
+      <!-- Desktop Table View (populated by js/app.js from js/site-data.js) -->
+      <div class="table-wrap projects-table-wrap" id="projects-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col" style="width:17%;">Project &amp; Reference</th>
+              <th scope="col" style="width:12%;">Developer</th>
+              <th scope="col" style="width:12%;">Planning Regime</th>
+              <th scope="col" style="width:14%;">Current Stage</th>
+              <th scope="col" style="width:13%;">Next Deadline</th>
+              <th scope="col" style="width:23%;">Key Local Impacts</th>
+              <th scope="col" style="width:9%;">Official Link</th>
+            </tr>
+          </thead>
+          <tbody id="projects-table-body">
+            <tr>
+              <td colspan="7" class="text-muted">Loading tracked projects&hellip;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Card View (always shown on mobile; toggleable on desktop) -->
+      <div class="projects-cards is-hidden" id="projects-cards-container"></div>
+
+      <!-- Empty Filter State -->
+      <div class="card is-hidden" id="projects-empty-state">
+        <h3>No proposals currently in this stage</h3>
+        <p class="text-muted" style="margin-bottom:0;">
+          There are currently no tracked projects listed under the selected status filter. Select <strong>All</strong> above to view every monitored proposal.
+        </p>
+      </div>
+
+      <section class="section" aria-labelledby="regime-explainer-heading">
+        <div class="card-grid card-grid--2">
+          <div class="card">
+            <h2 id="regime-explainer-heading" style="font-size:1.25rem;">NSIP / DCO (Planning Act 2008)</h2>
+            <p>
+              Major national electricity transmission lines, substations, and large energy generation projects above statutory thresholds are classified as <strong>Nationally Significant Infrastructure Projects (NSIPs)</strong>.
+            </p>
+            <p style="margin-bottom:0;">
+              They are examined by independent Inspectors at the <strong>Planning Inspectorate (PINS)</strong> and decided by the Secretary of State for Energy Security and Net Zero—not by the local Borough Council.
+            </p>
+          </div>
+          <div class="card">
+            <h2 style="font-size:1.25rem;">Local TCPA (Town &amp; Country Planning Act)</h2>
+            <p>
+              Smaller solar farms, Battery Energy Storage Systems (BESS), and ancillary local compounds generally go through the standard local planning system administered by the <strong>Borough Council of King's Lynn &amp; West Norfolk (BCKLWN)</strong>.
+            </p>
+            <p style="margin-bottom:0;">
+              Comments are submitted directly through the Borough Council planning portal, and local councillors on the Planning Committee play a direct decision-making role.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">Walpole Alliance For Sensible Planning</h2>
+          <p>
+            An independent community information and evidence hub serving residents and parish groups across Walpole St Andrew, Walpole St Peter, Walpole Cross Keys, and Walpole Highway in West Norfolk.
+          </p>
+          <p>
+            Contact: <a href="mailto:info@walpolewasp.org.uk">info@walpolewasp.org.uk</a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Hub Sections</h2>
+          <ul class="footer-links">
+            <li><a href="projects.html">Projects &amp; Deadlines Tracker</a></li>
+            <li><a href="how-to-object.html">How to Object (NSIP Guide)</a></li>
+            <li><a href="objection-builder.html">Interactive Objection Builder</a></li>
+            <li><a href="evidence.html">Evidence &amp; Document Library</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Information &amp; Governance</h2>
+          <ul class="footer-links">
+            <li><a href="contact.html">Stay Informed &amp; Contact</a></li>
+            <li><a href="privacy.html">Privacy Notice (UK GDPR)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p>
+          <strong>Independent Community Hub Disclaimer:</strong> This website is an independent community information resource run by local volunteers. It is not affiliated with, endorsed by, or acting on behalf of National Grid, any energy developer, the Borough Council of King's Lynn &amp; West Norfolk, or the Planning Inspectorate (PINS).
+        </p>
+        <p>
+          All information is provided in good faith for general community guidance and does not constitute formal legal or planning advice. Visitors must always verify statutory consultation deadlines, case reference numbers, and official submission procedures directly on the official Planning Inspectorate (National Infrastructure Planning) website or local planning authority portal.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

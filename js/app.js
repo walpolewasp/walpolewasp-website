@@ -1,0 +1,833 @@
+/* ==========================================================================
+   Walpole Alliance For Sensible Planning — Client-Side Scripts
+   Pure vanilla JavaScript. Runs 100% inside the visitor's browser.
+   No data is ever sent to any external server.
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  var data = window.WASP_DATA || {
+    campaign: { name: "Walpole Alliance For Sensible Planning", email: "info@walpolewasp.org.uk" },
+    projects: [],
+    updates: [],
+    documents: []
+  };
+
+  /* ------------------------------------------------------------------------
+     Utility helpers
+  ------------------------------------------------------------------------ */
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isSafeExternalUrl(url) {
+    if (!url || typeof url !== "string") return false;
+    return /^https?:\/\//i.test(url.trim());
+  }
+
+  function renderOfficialLink(project) {
+    if (isSafeExternalUrl(project.officialUrl)) {
+      var label = project.officialLinkLabel || "Official Project Page";
+      return (
+        '<a href="' +
+        escapeHtml(project.officialUrl.trim()) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        escapeHtml(label) +
+        " &#8599;</a>"
+      );
+    }
+    return '<span class="placeholder-tag">[INSERT OFFICIAL LINK]</span>';
+  }
+
+  function getStatusBadgeClass(project) {
+    if (project.status === "Active Consultation") return "badge badge--urgent";
+    if (project.status === "Examination") return "badge badge--amber";
+    if (project.status === "Pre-Application") return "badge badge--primary";
+    return "badge badge--neutral";
+  }
+
+  function getDeadlineBadgeHtml(project) {
+    var text = escapeHtml(project.nextDeadline || "[VERIFY DATE]");
+    if (project.deadlineUrgency === "urgent") {
+      return '<span class="badge badge--urgent">' + text + "</span>";
+    }
+    if (project.deadlineUrgency === "amber") {
+      return '<span class="badge badge--amber">' + text + "</span>";
+    }
+    return "<span>" + text + "</span>";
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Mobile Navigation Toggle
+  ------------------------------------------------------------------------ */
+  function initNavigation() {
+    var toggle = document.getElementById("nav-toggle");
+    var nav = document.getElementById("site-nav");
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener("click", function () {
+      var expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      nav.classList.toggle("is-open", !expanded);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Homepage: Pinned Active Consultation Deadlines Strip & Latest Updates
+  ------------------------------------------------------------------------ */
+  function initHomepage() {
+    var stripContainer = document.getElementById("deadline-strip-content");
+    var stripEl = document.getElementById("deadline-strip");
+    if (stripContainer && stripEl) {
+      var activeProjects = data.projects.filter(function (p) {
+        return p.status === "Active Consultation";
+      });
+
+      if (activeProjects.length > 0) {
+        stripEl.classList.add("deadline-strip--urgent");
+        var itemsHtml = activeProjects
+          .map(function (p) {
+            return (
+              "<li><strong>" +
+              escapeHtml(p.name) +
+              ':</strong> <span class="deadline-strip__date">' +
+              escapeHtml(p.nextDeadline) +
+              "</span></li>"
+            );
+          })
+          .join("");
+        stripContainer.innerHTML =
+          '<p class="deadline-strip__heading">' +
+          '<span class="badge badge--urgent">Active Consultation</span>' +
+          "<span>Upcoming Deadline(s):</span></p>" +
+          '<ul class="deadline-strip__list">' +
+          itemsHtml +
+          "</ul>" +
+          '<a class="deadline-strip__link" href="projects.html">Check all deadlines &rarr;</a>';
+      } else {
+        stripContainer.innerHTML =
+          '<p class="deadline-strip__heading">' +
+          '<span class="badge badge--amber">Monitoring Active</span>' +
+          "<span>No statutory consultation deadlines currently open — check the tracker for pre-application windows.</span></p>" +
+          '<a class="deadline-strip__link" href="projects.html">View Projects Tracker &rarr;</a>';
+      }
+    }
+
+    var updatesGrid = document.getElementById("latest-updates-list");
+    if (updatesGrid) {
+      if (!data.updates || data.updates.length === 0) {
+        updatesGrid.innerHTML =
+          '<div class="card"><p class="text-muted">No updates posted yet. Add entries in <code>js/site-data.js</code>.</p></div>';
+      } else {
+        updatesGrid.innerHTML = data.updates
+          .map(function (u) {
+            var linkHtml = u.linkUrl
+              ? '<div class="card__footer"><a href="' +
+                escapeHtml(u.linkUrl) +
+                '">' +
+                escapeHtml(u.linkText || "Read more") +
+                " &rarr;</a></div>"
+              : "";
+            return (
+              '<article class="card">' +
+              '<div class="card__meta">' +
+              '<span class="badge badge--neutral">' +
+              escapeHtml(u.category || "Update") +
+              "</span> &middot; " +
+              escapeHtml(u.date || "[VERIFY DATE]") +
+              "</div>" +
+              "<h3>" +
+              escapeHtml(u.title) +
+              "</h3>" +
+              "<p>" +
+              escapeHtml(u.summary) +
+              "</p>" +
+              linkHtml +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Projects & Deadlines Tracker (projects.html)
+  ------------------------------------------------------------------------ */
+  function initProjectsPage() {
+    var tableBody = document.getElementById("projects-table-body");
+    var cardsContainer = document.getElementById("projects-cards-container");
+    var emptyState = document.getElementById("projects-empty-state");
+    var countLabel = document.getElementById("projects-result-count");
+    if (!tableBody || !cardsContainer) return;
+
+    var currentFilter = "All";
+    var currentView = "table"; // "table" or "cards" on desktop
+
+    var filterButtons = document.querySelectorAll("[data-status-filter]");
+    var tableWrap = document.getElementById("projects-table-wrap");
+    var viewButtons = document.querySelectorAll("[data-view-mode]");
+
+    function renderProjects() {
+      var filtered = data.projects.filter(function (p) {
+        if (currentFilter === "All") return true;
+        return p.status === currentFilter;
+      });
+
+      if (countLabel) {
+        countLabel.textContent =
+          "Showing " +
+          filtered.length +
+          " of " +
+          data.projects.length +
+          " tracked proposal" +
+          (data.projects.length === 1 ? "" : "s");
+      }
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = "";
+        cardsContainer.innerHTML = "";
+        if (emptyState) emptyState.classList.remove("is-hidden");
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add("is-hidden");
+
+      // Render Desktop Table rows
+      tableBody.innerHTML = filtered
+        .map(function (p) {
+          var impactsHtml = (p.impacts || [])
+            .map(function (item) {
+              return "<li>" + escapeHtml(item) + "</li>";
+            })
+            .join("");
+
+          return (
+            "<tr>" +
+            "<td>" +
+            '<div class="project-name">' +
+            escapeHtml(p.name) +
+            "</div>" +
+            '<div class="small-text text-muted">Ref: ' +
+            escapeHtml(p.pinsReference || "[VERIFY REF]") +
+            "</div>" +
+            "</td>" +
+            "<td>" +
+            escapeHtml(p.developer) +
+            "</td>" +
+            "<td>" +
+            escapeHtml(p.regime) +
+            "</td>" +
+            "<td>" +
+            '<div style="margin-bottom:0.4rem;"><span class="' +
+            getStatusBadgeClass(p) +
+            '">' +
+            escapeHtml(p.statusDisplay || p.status) +
+            "</span></div>" +
+            '<div class="small-text">' +
+            escapeHtml(p.stage) +
+            "</div>" +
+            "</td>" +
+            "<td>" +
+            getDeadlineBadgeHtml(p) +
+            "</td>" +
+            '<td><ul class="impact-list">' +
+            impactsHtml +
+            "</ul></td>" +
+            "<td>" +
+            renderOfficialLink(p) +
+            "</td>" +
+            "</tr>"
+          );
+        })
+        .join("");
+
+      // Render Card View
+      cardsContainer.innerHTML = filtered
+        .map(function (p) {
+          var impactsHtml = (p.impacts || [])
+            .map(function (item) {
+              return "<li>" + escapeHtml(item) + "</li>";
+            })
+            .join("");
+
+          return (
+            '<article class="card">' +
+            '<div class="project-card__header">' +
+            '<h2 style="font-size:1.15rem;margin-bottom:0;">' +
+            escapeHtml(p.name) +
+            "</h2>" +
+            '<span class="' +
+            getStatusBadgeClass(p) +
+            '">' +
+            escapeHtml(p.statusDisplay || p.status) +
+            "</span>" +
+            "</div>" +
+            '<dl class="project-meta-grid">' +
+            "<div><dt>Developer</dt><dd>" +
+            escapeHtml(p.developer) +
+            "</dd></div>" +
+            "<div><dt>Planning Regime</dt><dd>" +
+            escapeHtml(p.regime) +
+            "</dd></div>" +
+            "<div><dt>Current Stage</dt><dd>" +
+            escapeHtml(p.stage) +
+            "</dd></div>" +
+            "<div><dt>Next Deadline</dt><dd>" +
+            getDeadlineBadgeHtml(p) +
+            "</dd></div>" +
+            "<div><dt>Reference</dt><dd>" +
+            escapeHtml(p.pinsReference || "[VERIFY REF]") +
+            "</dd></div>" +
+            "<div><dt>Official Link</dt><dd>" +
+            renderOfficialLink(p) +
+            "</dd></div>" +
+            "</dl>" +
+            '<h3 style="font-size:0.95rem;">Key Local Impacts</h3>' +
+            '<ul class="impact-list">' +
+            impactsHtml +
+            "</ul>" +
+            "</article>"
+          );
+        })
+        .join("");
+    }
+
+    function applyDesktopView() {
+      if (!tableWrap) return;
+      if (currentView === "table") {
+        tableWrap.classList.remove("is-hidden");
+        cardsContainer.classList.add("is-hidden");
+      } else {
+        tableWrap.classList.add("is-hidden");
+        cardsContainer.classList.remove("is-hidden");
+      }
+    }
+
+    // Update counts on filter pills
+    filterButtons.forEach(function (btn) {
+      var status = btn.getAttribute("data-status-filter");
+      var count =
+        status === "All"
+          ? data.projects.length
+          : data.projects.filter(function (p) {
+              return p.status === status;
+            }).length;
+      var countSpan = btn.querySelector(".filter-count");
+      if (countSpan) countSpan.textContent = "(" + count + ")";
+
+      btn.addEventListener("click", function () {
+        currentFilter = status;
+        filterButtons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        renderProjects();
+      });
+    });
+
+    viewButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentView = btn.getAttribute("data-view-mode");
+        viewButtons.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        applyDesktopView();
+      });
+    });
+
+    applyDesktopView();
+    renderProjects();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. How to Object Tabs (how-to-object.html)
+  ------------------------------------------------------------------------ */
+  function initObjectTabs() {
+    var tabButtons = document.querySelectorAll('[role="tab"]');
+    if (!tabButtons.length) return;
+
+    function activateTab(selectedBtn) {
+      tabButtons.forEach(function (btn) {
+        var isSelected = btn === selectedBtn;
+        btn.setAttribute("aria-selected", String(isSelected));
+        btn.setAttribute("tabindex", isSelected ? "0" : "-1");
+        var panelId = btn.getAttribute("aria-controls");
+        var panel = document.getElementById(panelId);
+        if (panel) {
+          panel.classList.toggle("is-hidden", !isSelected);
+        }
+      });
+    }
+
+    tabButtons.forEach(function (btn, index) {
+      btn.addEventListener("click", function () {
+        activateTab(btn);
+      });
+
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var dir = e.key === "ArrowRight" ? 1 : -1;
+          var nextIndex = (index + dir + tabButtons.length) % tabButtons.length;
+          tabButtons[nextIndex].focus();
+          activateTab(tabButtons[nextIndex]);
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Interactive Objection Outline Builder (objection-builder.html)
+        100% browser-side. Zero network transmission.
+  ------------------------------------------------------------------------ */
+  var PLANNING_GROUNDS = [
+    {
+      id: "farmland",
+      title: "Loss of Grade 1 Best & Most Versatile (BMV) arable farmland",
+      shortDesc: "Permanent or long-term loss of nationally scarce Fenland food-producing land.",
+      paragraph:
+        "Loss of Grade 1 Best & Most Versatile (BMV) Arable Farmland:\n" +
+        "The Walpole parishes sit on some of the highest-quality Grade 1 agricultural land in England. National planning policy directs developers to protect the Best and Most Versatile farmland and prioritise poorer-quality or brownfield sites. Converting productive Fenland soils to substations, converter stations, cable corridors, or energy generation compounds risks permanent damage to soil structure, agricultural drainage, and UK food security. [PERSONALISE: Add any direct knowledge of local crops, soil quality, or farm holdings affected.]"
+    },
+    {
+      id: "flooding",
+      title: "Flood Zone 3 / Fenland drainage risk",
+      shortDesc: "Impermeable hardstanding, culvert works, and strain on Internal Drainage Board systems.",
+      paragraph:
+        "Flood Zone 3 & Fenland Drainage Risk:\n" +
+        "The Walpole area lies within low-lying Flood Zone 3 Fenland that depends on finely balanced Internal Drainage Board (IDB) dykes, pumping stations, and permeable soils. Extensive impermeable concrete bases, haul roads, and construction compounds increase surface-water run-off and flood risk to surrounding homes and farmland, while heavy trenching risks disrupting historic land drainage. [PERSONALISE: Mention any local dykes, roadside ditches, or flooding events you have witnessed near your lane or property.]"
+    },
+    {
+      id: "traffic",
+      title: "Cumulative HGV construction traffic on narrow rural lanes",
+      shortDesc: "Overlapping abnormal loads and HGV movements on unclassified Fenland roads.",
+      paragraph:
+        "Cumulative HGV Construction Traffic & Highway Safety:\n" +
+        "Local lanes across Walpole St Andrew, Walpole St Peter, Walpole Cross Keys, and Walpole Highway are narrow, bordered by deep drainage dykes, and frequently used by agricultural machinery, school buses, cyclists, and pedestrians without pavements. Multiple overlapping energy projects using the same rural road network for HGVs and abnormal indivisible loads pose severe highway safety, verge collapse, and congestion risks. [PERSONALISE: Name the specific roads, junctions, or daily journeys you use.]"
+    },
+    {
+      id: "landscape",
+      title: "Landscape, visual & heritage asset impact",
+      shortDesc: "Industrial scale in flat open Fenland views and harm to historic churches and settlements.",
+      paragraph:
+        "Landscape, Visual & Heritage Asset Impact:\n" +
+        "The flat, open character of the West Norfolk Fens means tall pylons, 400kV substation gantries, and large converter-station buildings are visible for miles across the landscape. The cumulative industrialisation around Walpole would dominate rural views and harm the setting of nearby heritage assets, including historic Fenland churches and listed buildings. [PERSONALISE: Describe the specific views, footpaths, or historic buildings affected from your village or home.]"
+    },
+    {
+      id: "amenity",
+      title: "Residential amenity, noise & health",
+      shortDesc: "Operational hum, lighting, and multi-year construction disruption for nearby residents.",
+      paragraph:
+        "Residential Amenity, Noise, Lighting & Wellbeing:\n" +
+        "Residents face years of overlapping construction noise, vibration, dust, and security lighting, followed by permanent operational impacts such as low-frequency transformer or converter hum and visual intrusion close to homes. Any assessment must consider the combined effect of all converging proposals rather than viewing each scheme in isolation. [PERSONALISE: Note how close your home is and how noise, lighting, or construction hours would affect your household.]"
+    },
+    {
+      id: "alternatives",
+      title: "Lack of coordinated offshore / brownfield alternatives",
+      shortDesc: "Failure to coordinate offshore grid links and avoid concentrating everything on one rural hub.",
+      paragraph:
+        "Inadequate Consideration of Coordinated Offshore & Brownfield Alternatives:\n" +
+        "Concentrating multiple national grid connections and energy schemes onto a single rural Fenland substation hub imposes an unfair cumulative burden on the Walpole communities. Before sacrificing Grade 1 farmland and rural settlements, developers and government bodies must rigorously evaluate coordinated offshore transmission networks and brownfield industrial connection points closer to major demand centres. [PERSONALISE: State clearly what alternative approach or independent cumulative assessment you want examined.]"
+    }
+  ];
+
+  function initObjectionBuilder() {
+    var projectsListEl = document.getElementById("builder-projects-list");
+    var groundsListEl = document.getElementById("builder-grounds-list");
+    var outputEl = document.getElementById("builder-output");
+    if (!projectsListEl || !groundsListEl || !outputEl) return;
+
+    var villageEl = document.getElementById("prompt-village");
+    var propertyEl = document.getElementById("prompt-property");
+    var localEl = document.getElementById("prompt-local");
+    var askEl = document.getElementById("prompt-ask");
+    var generateBtn = document.getElementById("btn-generate-outline");
+    var copyBtn = document.getElementById("btn-copy-outline");
+    var printBtn = document.getElementById("btn-print-outline");
+    var resetBtn = document.getElementById("btn-reset-builder");
+    var feedbackEl = document.getElementById("copy-feedback");
+    var printBodyEl = document.getElementById("print-document-body");
+
+    // Populate Step 1 projects from WASP_DATA (excluding withdrawn schemes)
+    var eligibleProjects = data.projects.filter(function (p) {
+      return p.includeInBuilder !== false;
+    });
+
+    projectsListEl.innerHTML =
+      eligibleProjects
+        .map(function (p) {
+          return (
+            '<label class="checkbox-card">' +
+            '<input type="checkbox" name="builder-project" value="' +
+            escapeHtml(p.name) +
+            '">' +
+            "<span>" +
+            '<span class="checkbox-card__title">' +
+            escapeHtml(p.name) +
+            "</span>" +
+            '<span class="checkbox-card__desc">' +
+            escapeHtml(p.regime) +
+            " &middot; " +
+            escapeHtml(p.statusDisplay || p.status) +
+            "</span>" +
+            "</span>" +
+            "</label>"
+          );
+        })
+        .join("") +
+      '<label class="checkbox-card">' +
+      '<input type="checkbox" name="builder-project" value="Cumulative impact of multiple energy proposals converging on Walpole">' +
+      "<span>" +
+      '<span class="checkbox-card__title">Cumulative impact of converging Walpole energy proposals</span>' +
+      '<span class="checkbox-card__desc">Select if commenting on the combined effect of multiple schemes in the Walpole area.</span>' +
+      "</span>" +
+      "</label>";
+
+    // Populate Step 2 material planning grounds
+    groundsListEl.innerHTML = PLANNING_GROUNDS.map(function (g) {
+      return (
+        '<label class="checkbox-card">' +
+        '<input type="checkbox" name="builder-ground" value="' +
+        escapeHtml(g.id) +
+        '">' +
+        "<span>" +
+        '<span class="checkbox-card__title">' +
+        escapeHtml(g.title) +
+        "</span>" +
+        '<span class="checkbox-card__desc">' +
+        escapeHtml(g.shortDesc) +
+        "</span>" +
+        "</span>" +
+        "</label>"
+      );
+    }).join("");
+
+    function buildOutlineText() {
+      var selectedProjects = Array.prototype.slice
+        .call(document.querySelectorAll('input[name="builder-project"]:checked'))
+        .map(function (cb) {
+          return cb.value;
+        });
+
+      var selectedGroundIds = Array.prototype.slice
+        .call(document.querySelectorAll('input[name="builder-ground"]:checked'))
+        .map(function (cb) {
+          return cb.value;
+        });
+
+      var village = villageEl ? villageEl.value.trim() : "";
+      var propertyNotes = propertyEl ? propertyEl.value.trim() : "";
+      var localNotes = localEl ? localEl.value.trim() : "";
+      var askNotes = askEl ? askEl.value.trim() : "";
+
+      var lines = [];
+      lines.push("DRAFT REPRESENTATION / CONSULTATION RESPONSE OUTLINE");
+      lines.push("====================================================");
+      lines.push("Note: Please review and rewrite every section in your own words before submitting.");
+      lines.push("");
+      lines.push("Date: [INSERT DATE]");
+      lines.push("From: [INSERT YOUR NAME & FULL POSTAL ADDRESS]");
+      if (village) {
+        lines.push("Parish / Village: " + village);
+      } else {
+        lines.push("Parish / Village: [INSERT YOUR VILLAGE / PARISH]");
+      }
+      lines.push("Official Case Reference: [VERIFY & INSERT OFFICIAL PINS OR COUNCIL REF]");
+      lines.push("");
+
+      lines.push("1. PROPOSAL(S) COMMENTED ON");
+      lines.push("---------------------------");
+      if (selectedProjects.length > 0) {
+        selectedProjects.forEach(function (name) {
+          lines.push("- " + name);
+        });
+      } else {
+        lines.push("- [Select one or more proposals in Step 1 above, or type the project name here]");
+      }
+      lines.push("");
+
+      lines.push("2. MY LOCAL CONNECTION & SPECIFIC IMPACTS");
+      lines.push("-----------------------------------------");
+      if (village) {
+        lines.push("I live / work in " + village + " and am writing to record my material planning concerns regarding the proposal(s) listed above.");
+      } else {
+        lines.push("I am a local resident / stakeholder in the Walpole area of West Norfolk and am writing to record my material planning concerns regarding the proposal(s) listed above.");
+      }
+      if (propertyNotes) {
+        lines.push("");
+        lines.push("Direct impact on my property, road, or daily travel:");
+        lines.push(propertyNotes);
+      } else {
+        lines.push("");
+        lines.push("[In your own words, explain how far you live from the site, which roads you use daily, and how the proposal directly affects your home or household.]");
+      }
+      if (localNotes) {
+        lines.push("");
+        lines.push("Specific local business, farming, heritage, or environmental knowledge:");
+        lines.push(localNotes);
+      }
+      lines.push("");
+
+      lines.push("3. MATERIAL PLANNING GROUNDS FOR OBJECTION");
+      lines.push("------------------------------------------");
+      if (selectedGroundIds.length > 0) {
+        selectedGroundIds.forEach(function (id, idx) {
+          var ground = PLANNING_GROUNDS.find(function (g) {
+            return g.id === id;
+          });
+          if (ground) {
+            lines.push((idx + 1) + ") " + ground.paragraph);
+            lines.push("");
+          }
+        });
+      } else {
+        lines.push("[Tick one or more material planning grounds in Step 2 above to add structured prompts here.]");
+        lines.push("");
+      }
+
+      lines.push("4. REQUESTED ACTION / CONCLUSION");
+      lines.push("--------------------------------");
+      if (askNotes) {
+        lines.push(askNotes);
+      } else {
+        lines.push(
+          "For the reasons outlined above, I object to the current proposal(s) and request that the cumulative impacts on the Walpole parishes be fully assessed alongside coordinated offshore and brownfield alternatives before any consent is considered."
+        );
+      }
+      lines.push("");
+      lines.push("Yours faithfully,");
+      lines.push("[YOUR NAME]");
+
+      var text = lines.join("\n");
+      outputEl.value = text;
+      if (printBodyEl) {
+        printBodyEl.textContent = text;
+      }
+      if (feedbackEl) {
+        feedbackEl.textContent = "";
+      }
+    }
+
+    // Live-update outline when checkboxes change or when Generate button is clicked
+    projectsListEl.addEventListener("change", buildOutlineText);
+    groundsListEl.addEventListener("change", buildOutlineText);
+    if (villageEl) villageEl.addEventListener("change", buildOutlineText);
+    if (propertyEl) propertyEl.addEventListener("input", buildOutlineText);
+    if (localEl) localEl.addEventListener("input", buildOutlineText);
+    if (askEl) askEl.addEventListener("input", buildOutlineText);
+
+    if (generateBtn) {
+      generateBtn.addEventListener("click", function () {
+        buildOutlineText();
+        if (feedbackEl) {
+          feedbackEl.textContent = "Outline updated. Please review and personalise each paragraph below.";
+        }
+        outputEl.focus();
+      });
+    }
+
+    // Keep print container synced if user edits the textarea manually
+    outputEl.addEventListener("input", function () {
+      if (printBodyEl) {
+        printBodyEl.textContent = outputEl.value;
+      }
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var text = outputEl.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(function () {
+              if (feedbackEl) {
+                feedbackEl.textContent = "Outline copied to your clipboard. Paste it into your document or consultation form and personalise before sending.";
+              }
+            })
+            .catch(function () {
+              outputEl.select();
+              document.execCommand("copy");
+              if (feedbackEl) {
+                feedbackEl.textContent = "Outline copied to your clipboard.";
+              }
+            });
+        } else {
+          outputEl.select();
+          document.execCommand("copy");
+          if (feedbackEl) {
+            feedbackEl.textContent = "Outline copied to your clipboard.";
+          }
+        }
+      });
+    }
+
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        if (printBodyEl) {
+          printBodyEl.textContent = outputEl.value;
+        }
+        window.print();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        document.querySelectorAll('input[name="builder-project"], input[name="builder-ground"]').forEach(function (cb) {
+          cb.checked = false;
+        });
+        if (villageEl) villageEl.value = "";
+        if (propertyEl) propertyEl.value = "";
+        if (localEl) localEl.value = "";
+        if (askEl) askEl.value = "";
+        buildOutlineText();
+        if (feedbackEl) {
+          feedbackEl.textContent = "Form cleared.";
+        }
+      });
+    }
+
+    // Initial outline template on page load
+    buildOutlineText();
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Evidence & Document Library (evidence.html)
+  ------------------------------------------------------------------------ */
+  function initEvidencePage() {
+    var listEl = document.getElementById("evidence-list");
+    var searchInput = document.getElementById("evidence-search");
+    var countEl = document.getElementById("evidence-count");
+    var emptyEl = document.getElementById("evidence-empty");
+    if (!listEl) return;
+
+    var currentCategory = "All";
+    var searchQuery = "";
+    var categoryButtons = document.querySelectorAll("[data-doc-category]");
+
+    function renderDocuments() {
+      var query = searchQuery.toLowerCase().trim();
+      var filtered = (data.documents || []).filter(function (doc) {
+        var matchesCat = currentCategory === "All" || doc.category === currentCategory;
+        if (!matchesCat) return false;
+        if (!query) return true;
+        var haystack = [doc.title, doc.category, doc.author, doc.project, doc.summary, doc.date]
+          .join(" ")
+          .toLowerCase();
+        return haystack.indexOf(query) !== -1;
+      });
+
+      if (countEl) {
+        countEl.textContent =
+          "Showing " +
+          filtered.length +
+          " of " +
+          data.documents.length +
+          " document" +
+          (data.documents.length === 1 ? "" : "s");
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = "";
+        if (emptyEl) emptyEl.classList.remove("is-hidden");
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add("is-hidden");
+
+      listEl.innerHTML = filtered
+        .map(function (doc) {
+          var actionHtml;
+          if (doc.filePath && doc.filePath.trim() !== "") {
+            actionHtml =
+              '<a class="btn btn--primary btn--small" href="' +
+              escapeHtml(doc.filePath.trim()) +
+              '" download>' +
+              "Download PDF" +
+              "</a>" +
+              '<a class="small-text" href="' +
+              escapeHtml(doc.filePath.trim()) +
+              '" target="_blank" rel="noopener noreferrer">Open in browser &#8599;</a>' +
+              '<span class="small-text text-muted">' +
+              escapeHtml(doc.fileSize || "PDF") +
+              "</span>";
+          } else {
+            actionHtml =
+              '<span class="badge badge--amber">PDF Pending Upload</span>' +
+              '<span class="small-text text-muted">Add file to /documents</span>';
+          }
+
+          return (
+            '<article class="evidence-item">' +
+            '<div class="evidence-item__body">' +
+            '<div class="evidence-item__tags">' +
+            '<span class="badge badge--primary">' +
+            escapeHtml(doc.category) +
+            "</span>" +
+            '<span class="small-text text-muted">' +
+            escapeHtml(doc.date || "[VERIFY DATE]") +
+            "</span>" +
+            "</div>" +
+            "<h3>" +
+            escapeHtml(doc.title) +
+            "</h3>" +
+            '<p class="small-text text-muted" style="margin-bottom:0.5rem;"><strong>Source:</strong> ' +
+            escapeHtml(doc.author || "[VERIFY SOURCE]") +
+            " &middot; <strong>Related Scheme:</strong> " +
+            escapeHtml(doc.project || "General") +
+            "</p>" +
+            '<p style="margin-bottom:0;">' +
+            escapeHtml(doc.summary) +
+            "</p>" +
+            "</div>" +
+            '<div class="evidence-item__action">' +
+            actionHtml +
+            "</div>" +
+            "</article>"
+          );
+        })
+        .join("");
+    }
+
+    categoryButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentCategory = btn.getAttribute("data-doc-category");
+        categoryButtons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        renderDocuments();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function (e) {
+        searchQuery = e.target.value || "";
+        renderDocuments();
+      });
+    }
+
+    renderDocuments();
+  }
+
+  /* ------------------------------------------------------------------------
+     Initialise everything on DOM ready
+  ------------------------------------------------------------------------ */
+  document.addEventListener("DOMContentLoaded", function () {
+    initNavigation();
+    initHomepage();
+    initProjectsPage();
+    initObjectTabs();
+    initObjectionBuilder();
+    initEvidencePage();
+  });
+})();

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Objection Outline Builder — Walpole Alliance For Sensible Planning</title>
+  <meta name="description" content="100% private, browser-based objection outline builder helping Walpole residents draft personalised, locally specific planning representations.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand__logo-wrap" aria-hidden="true">
+          <img class="site-brand__logo" src="images/wasp-logo-option-3-fenland-wheat-pylons.jpg" alt="">
+        </span>
+        <span class="site-brand__text">
+          <span class="site-brand__title">Walpole Alliance For Sensible Planning</span>
+          <span class="site-brand__subtitle">West Norfolk Community Infrastructure &amp; Planning Hub</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects &amp; Deadlines</a></li>
+          <li><a href="how-to-object.html">How to Object</a></li>
+          <li><a href="objection-builder.html" aria-current="page">Objection Builder</a></li>
+          <li><a href="evidence.html">Evidence Library</a></li>
+          <li><a href="contact.html">Stay Informed</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">100% Browser-Based &middot; Zero Data Sent</span>
+        <h1>Interactive Objection Outline Builder</h1>
+        <p class="lead">
+          Use this tool to structure your own factual consultation response or Relevant Representation. Everything runs privately inside your own web browser—nothing you tick or type is sent to any server or stored by this website.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="callout callout--amber no-print">
+        <h3>Important: Make every paragraph your own</h3>
+        <p>
+          This builder generates a structured starting outline, <strong>not</strong> a ready-to-send form letter. Planning Inspectorate (PINS) examiners and developers give far greater weight to individual submissions written in your own words. Always review, edit, and replace every <code>[PERSONALISE]</code> cue with your own local details before submitting directly to the developer, Borough Council, or PINS.
+        </p>
+      </div>
+
+      <div class="builder-layout">
+        <!-- Left Column: 3-Step Interactive Form -->
+        <div>
+          <!-- Step 1 -->
+          <section class="builder-step" aria-labelledby="step-1-heading">
+            <div class="builder-step__header">
+              <span class="builder-step__num" aria-hidden="true">1</span>
+              <h2 id="step-1-heading" style="margin-bottom:0;font-size:1.25rem;">Select the project(s) you are commenting on</h2>
+            </div>
+            <p class="small-text text-muted">
+              Tick one or more active or pre-application proposals. (Withdrawn proposals are automatically excluded.)
+            </p>
+            <div class="checkbox-list" id="builder-projects-list">
+              <!-- Populated dynamically from js/site-data.js -->
+            </div>
+          </section>
+
+          <!-- Step 2 -->
+          <section class="builder-step" aria-labelledby="step-2-heading">
+            <div class="builder-step__header">
+              <span class="builder-step__num" aria-hidden="true">2</span>
+              <h2 id="step-2-heading" style="margin-bottom:0;font-size:1.25rem;">Select relevant material planning grounds</h2>
+            </div>
+            <p class="small-text text-muted">
+              Choose the issues that genuinely apply to your circumstances and local knowledge.
+            </p>
+            <div class="checkbox-list" id="builder-grounds-list">
+              <!-- Populated dynamically by js/app.js -->
+            </div>
+          </section>
+
+          <!-- Step 3 -->
+          <section class="builder-step" aria-labelledby="step-3-heading">
+            <div class="builder-step__header">
+              <span class="builder-step__num" aria-hidden="true">3</span>
+              <h2 id="step-3-heading" style="margin-bottom:0;font-size:1.25rem;">Add your own local details</h2>
+            </div>
+            <p class="small-text text-muted">
+              Specific local observations make your representation far stronger. Everything typed below stays strictly on your device.
+            </p>
+
+            <div class="form-group">
+              <label class="form-label" for="prompt-village">Your village or parish</label>
+              <select class="form-select" id="prompt-village">
+                <option value="">-- Select your village / parish (optional) --</option>
+                <option value="Walpole St Andrew">Walpole St Andrew</option>
+                <option value="Walpole St Peter">Walpole St Peter</option>
+                <option value="Walpole Cross Keys">Walpole Cross Keys</option>
+                <option value="Walpole Highway">Walpole Highway</option>
+                <option value="A neighbouring West Norfolk parish">A neighbouring West Norfolk parish</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prompt-property">How does this affect your property, road, or daily routine?</label>
+              <span class="form-hint">For example: narrow lanes you drive daily, school bus routes, proximity of your home to proposed works, noise, or roadside dykes that flood in heavy rain.</span>
+              <textarea class="form-textarea" id="prompt-property" placeholder="Describe in your own words how the proposals affect your home, lane, or daily travel..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prompt-local">Local farming, business, heritage, or wildlife details</label>
+              <span class="form-hint">For example: Grade 1 crops grown nearby, local business deliveries, listed churches or viewpoints, footpaths, or local drainage knowledge.</span>
+              <textarea class="form-textarea" id="prompt-local" placeholder="Add any first-hand knowledge about local land, drainage, heritage views, or business impacts..."></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="prompt-ask">What specific action or assessment are you requesting?</label>
+              <span class="form-hint">Optional: e.g. full cumulative assessment of all Walpole schemes together, offshore grid coordination, or specific highway/drainage safeguards.</span>
+              <textarea class="form-textarea" id="prompt-ask" style="min-height:85px;" placeholder="Optional: state your closing request in your own words..."></textarea>
+            </div>
+
+            <div class="output-actions">
+              <button type="button" class="btn btn--primary" id="btn-generate-outline">Refresh Outline</button>
+              <button type="button" class="btn btn--ghost" id="btn-reset-builder">Clear Form</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Editable Generated Outline -->
+        <aside class="builder-output-panel" aria-labelledby="output-heading">
+          <span class="eyebrow">Editable Draft Outline</span>
+          <h2 id="output-heading" style="font-size:1.3rem;">Your Personalised Objection Outline</h2>
+          <p class="small-text text-muted">
+            Your outline updates automatically as you select options and type. Edit directly inside the box below to rewrite every paragraph in your own words before copying or saving.
+          </p>
+
+          <label class="sr-only" for="builder-output">Editable objection outline text</label>
+          <textarea class="outline-textarea" id="builder-output" aria-label="Editable objection outline text"></textarea>
+
+          <div class="output-actions">
+            <button type="button" class="btn btn--primary" id="btn-copy-outline">Copy to Clipboard</button>
+            <button type="button" class="btn btn--secondary" id="btn-print-outline">Print / Save as PDF</button>
+          </div>
+
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+
+          <div class="callout" style="margin-top:1rem;margin-bottom:0;">
+            <h3 style="font-size:0.95rem;">Before you submit</h3>
+            <ul class="small-text" style="margin-bottom:0;">
+              <li>Review and personalise every paragraph so it reflects your own voice and facts.</li>
+              <li>Insert the official PINS or Borough Council case reference number.</li>
+              <li>Submit directly via the official consultation portal before the statutory deadline—this website does not submit objections on your behalf.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Clean print-only container populated when user clicks Print / Save as PDF -->
+      <section class="print-document" aria-hidden="true">
+        <div class="print-document__header">
+          Draft Objection Outline — Prepared using the Walpole Alliance For Sensible Planning browser-only outline builder. Please verify official case reference and deadline before submitting.
+        </div>
+        <div id="print-document-body"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">Walpole Alliance For Sensible Planning</h2>
+          <p>
+            An independent community information and evidence hub serving residents and parish groups across Walpole St Andrew, Walpole St Peter, Walpole Cross Keys, and Walpole Highway in West Norfolk.
+          </p>
+          <p>
+            Contact: <a href="mailto:info@walpolewasp.org.uk">info@walpolewasp.org.uk</a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Hub Sections</h2>
+          <ul class="footer-links">
+            <li><a href="projects.html">Projects &amp; Deadlines Tracker</a></li>
+            <li><a href="how-to-object.html">How to Object (NSIP Guide)</a></li>
+            <li><a href="objection-builder.html">Interactive Objection Builder</a></li>
+            <li><a href="evidence.html">Evidence &amp; Document Library</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Information &amp; Governance</h2>
+          <ul class="footer-links">
+            <li><a href="contact.html">Stay Informed &amp; Contact</a></li>
+            <li><a href="privacy.html">Privacy Notice (UK GDPR)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p>
+          <strong>Independent Community Hub Disclaimer:</strong> This website is an independent community information resource run by local volunteers. It is not affiliated with, endorsed by, or acting on behalf of National Grid, any energy developer, the Borough Council of King's Lynn &amp; West Norfolk, or the Planning Inspectorate (PINS).
+        </p>
+        <p>
+          All information is provided in good faith for general community guidance and does not constitute formal legal or planning advice. Visitors must always verify statutory consultation deadlines, case reference numbers, and official submission procedures directly on the official Planning Inspectorate (National Infrastructure Planning) website or local planning authority portal.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidence &amp; Document Library — Walpole Alliance For Sensible Planning</title>
+  <meta name="description" content="Searchable archive of parish submissions, council responses, technical reports, cumulative maps, and MP correspondence for Walpole, West Norfolk.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="index.html">
+        <span class="site-brand__logo-wrap" aria-hidden="true">
+          <img class="site-brand__logo" src="images/wasp-logo-option-3-fenland-wheat-pylons.jpg" alt="">
+        </span>
+        <span class="site-brand__text">
+          <span class="site-brand__title">Walpole Alliance For Sensible Planning</span>
+          <span class="site-brand__subtitle">West Norfolk Community Infrastructure &amp; Planning Hub</span>
+        </span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects &amp; Deadlines</a></li>
+          <li><a href="how-to-object.html">How to Object</a></li>
+          <li><a href="objection-builder.html">Objection Builder</a></li>
+          <li><a href="evidence.html" aria-current="page">Evidence Library</a></li>
+          <li><a href="contact.html">Stay Informed</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Public Archive</span>
+        <h1>Evidence &amp; Document Library</h1>
+        <p class="lead">
+          Search and download parish submissions, local council responses, technical drainage and agricultural reports, cumulative infrastructure maps, and correspondence with MPs.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Search and Category Filter Controls -->
+      <div class="controls-bar" aria-label="Search and filter documents">
+        <div class="search-field">
+          <label class="sr-only" for="evidence-search">Search evidence documents</label>
+          <input
+            type="search"
+            id="evidence-search"
+            placeholder="Search by keyword, scheme, or source (e.g. drainage, parish, Longmarsh)..."
+          >
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Document category filter">
+          <button type="button" class="filter-btn is-active" data-doc-category="All" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-doc-category="Council Responses" aria-pressed="false">Council Responses</button>
+          <button type="button" class="filter-btn" data-doc-category="Parish Submissions" aria-pressed="false">Parish Submissions</button>
+          <button type="button" class="filter-btn" data-doc-category="Technical Reports" aria-pressed="false">Technical Reports</button>
+          <button type="button" class="filter-btn" data-doc-category="Cumulative Maps" aria-pressed="false">Cumulative Maps</button>
+          <button type="button" class="filter-btn" data-doc-category="MP Correspondence" aria-pressed="false">MP Correspondence</button>
+        </div>
+      </div>
+
+      <p class="small-text text-muted" id="evidence-count" aria-live="polite" style="margin-bottom:1rem;"></p>
+
+      <!-- Document List (populated from js/site-data.js) -->
+      <div class="evidence-list" id="evidence-list">
+        <div class="card">
+          <p class="text-muted">Loading documents&hellip;</p>
+        </div>
+      </div>
+
+      <!-- Empty Search State -->
+      <div class="card is-hidden" id="evidence-empty">
+        <h3>No matching documents found</h3>
+        <p class="text-muted" style="margin-bottom:0;">
+          Try clearing your search term or selecting <strong>All</strong> categories above.
+        </p>
+      </div>
+
+      <section class="section">
+        <div class="callout">
+          <h2 style="font-size:1.15rem;">Have verified local evidence to share?</h2>
+          <p>
+            If your parish council, drainage group, or local organisation has published a public submission, flood record, or technical briefing that would assist neighbouring residents, please email <a href="mailto:info@walpolewasp.org.uk">info@walpolewasp.org.uk</a>. Please ensure all submitted documents have personal contact details redacted where appropriate for public publication.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">Walpole Alliance For Sensible Planning</h2>
+          <p>
+            An independent community information and evidence hub serving residents and parish groups across Walpole St Andrew, Walpole St Peter, Walpole Cross Keys, and Walpole Highway in West Norfolk.
+          </p>
+          <p>
+            Contact: <a href="mailto:info@walpolewasp.org.uk">info@walpolewasp.org.uk</a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Hub Sections</h2>
+          <ul class="footer-links">
+            <li><a href="projects.html">Projects &amp; Deadlines Tracker</a></li>
+            <li><a href="how-to-object.html">How to Object (NSIP Guide)</a></li>
+            <li><a href="objection-builder.html">Interactive Objection Builder</a></li>
+            <li><a href="evidence.html">Evidence &amp; Document Library</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Information &amp; Governance</h2>
+          <ul class="footer-links">
+            <li><a href="contact.html">Stay Informed &amp; Contact</a></li>
+            <li><a href="privacy.html">Privacy Notice (UK GDPR)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p>
+          <strong>Independent Community Hub Disclaimer:</strong> This website is an independent community information resource run by local volunteers. It is not affiliated with, endorsed by, or acting on behalf of National Grid, any energy developer, the Borough Council of King's Lynn &amp; West Norfolk, or the Planning Inspectorate (PINS).
+        </p>
+        <p>
+          All information is provided in good faith for general community guidance and does not constitute formal legal or planning advice. Visitors must always verify statutory consultation deadlines, case reference numbers, and official submission procedures directly on the official Planning Inspectorate (National Infrastructure Planning) website or local planning authority portal.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
