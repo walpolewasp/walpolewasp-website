@@ -11,7 +11,8 @@
     campaign: { name: "Walpole Alliance For Sensible Planning", email: "info@walpolewasp.org.uk" },
     projects: [],
     updates: [],
-    documents: []
+    documents: [],
+    usefulLinks: []
   };
 
   /* ------------------------------------------------------------------------
@@ -96,7 +97,9 @@
           .map(function (p) {
             var displayTitle = p.name || "";
             var hasVerifiedRef =
-              p.pinsReference && p.pinsReference.indexOf("[VERIFY") === -1;
+              p.showRefInBanner !== false &&
+              p.pinsReference &&
+              p.pinsReference.indexOf("[VERIFY") === -1;
             if (hasVerifiedRef && displayTitle.indexOf(p.pinsReference) === -1) {
               if (displayTitle.slice(-1) === ")") {
                 displayTitle =
@@ -851,6 +854,60 @@
   }
 
   /* ------------------------------------------------------------------------
+     7. Useful Links Section (index.html & evidence.html)
+  ------------------------------------------------------------------------ */
+  function initUsefulLinks() {
+    var containers = document.querySelectorAll("[data-useful-links-grid]");
+    if (!containers.length || !data.usefulLinks || data.usefulLinks.length === 0) {
+      return;
+    }
+
+    var cardsHtml = data.usefulLinks
+      .map(function (group) {
+        var itemsHtml = (group.items || [])
+          .map(function (item) {
+            var titleHtml = isSafeExternalUrl(item.url)
+              ? '<a class="useful-links-list__title" href="' +
+                escapeHtml(item.url.trim()) +
+                '" target="_blank" rel="noopener noreferrer">' +
+                escapeHtml(item.title) +
+                " &#8599;</a>"
+              : '<span class="useful-links-list__title">' +
+                escapeHtml(item.title) +
+                "</span>";
+            var descHtml = item.description
+              ? '<span class="useful-links-list__desc">' +
+                escapeHtml(item.description) +
+                "</span>"
+              : "";
+            return "<li>" + titleHtml + descHtml + "</li>";
+          })
+          .join("");
+
+        var eyebrowHtml = group.eyebrow
+          ? '<span class="eyebrow">' + escapeHtml(group.eyebrow) + "</span>"
+          : "";
+
+        return (
+          '<article class="card card--action">' +
+          eyebrowHtml +
+          "<h3>" +
+          escapeHtml(group.heading) +
+          "</h3>" +
+          '<ul class="useful-links-list">' +
+          itemsHtml +
+          "</ul>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    containers.forEach(function (container) {
+      container.innerHTML = cardsHtml;
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Initialise everything on DOM ready
   ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", function () {
@@ -860,5 +917,6 @@
     initObjectTabs();
     initObjectionBuilder();
     initEvidencePage();
+    initUsefulLinks();
   });
 })();

@@ -40,6 +40,29 @@ window.WASP_DATA = {
   */
   projects: [
     {
+      id: "nps-data-centres",
+      name: "UK Government Consultation: Draft National Policy Statement for Data Centres",
+      developer: "Department for Business, Innovation, Science and Trade",
+      regime: "UK Government National Policy Consultation",
+      status: "Active Consultation",
+      statusDisplay: "Active Consultation",
+      stage: "Open Public Consultation",
+      nextDeadline: "8 January 2027 at 11:59pm",
+      bannerSummary: "Department for Business, Innovation, Science and Trade consultation closes",
+      bannerLinkLabel: "Respond on GOV.UK",
+      deadlineUrgency: "urgent",
+      pinsReference: "GOV.UK Consultation",
+      showRefInBanner: false,
+      impacts: [
+        "Sets national planning policy for large-scale data centres across England, including rural and Fenland sites",
+        "Directly relevant to local proposals combining data centres with energy and grid infrastructure (such as Longmarsh)",
+        "Opportunity for residents and parish councils to comment on site selection, Grade 1 farmland protection, and cumulative impacts"
+      ],
+      officialUrl: "https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres",
+      officialLinkLabel: "GOV.UK Consultation Page",
+      includeInBuilder: true
+    },
+    {
       id: "grimsby-to-walpole",
       name: "National Grid: Grimsby to Walpole (400kV Overhead Line & Walpole B Substation)",
       developer: "National Grid Electricity Transmission",
@@ -49,15 +72,15 @@ window.WASP_DATA = {
       stage: "Statutory / Pre-Application Consultation [VERIFY CURRENT STAGE]",
       nextDeadline: "[VERIFY DATE — e.g. 30 September YYYY]",
       deadlineUrgency: "amber",
-      pinsReference: "[VERIFY PINS REF]",
+      pinsReference: "EN020036",
       impacts: [
         "New 400kV Walpole B substation footprint and converging overhead pylon corridors",
         "Loss of Grade 1 Best & Most Versatile (BMV) Fenland arable farmland",
         "Flood Zone 3 land drainage and Internal Drainage Board (IDB) capacity pressures",
         "Cumulative HGV construction traffic on narrow rural parish lanes"
       ],
-      officialUrl: "",
-      officialLinkLabel: "National Grid / PINS Project Page",
+      officialUrl: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN020036",
+      officialLinkLabel: "PINS Project Page (EN020036)",
       includeInBuilder: true
     },
     {
@@ -93,15 +116,15 @@ window.WASP_DATA = {
       stage: "Early Pre-Application / EIA Scoping [VERIFY CURRENT STAGE]",
       nextDeadline: "[VERIFY DATE]",
       deadlineUrgency: "amber",
-      pinsReference: "[VERIFY PINS REF]",
+      pinsReference: "EN0110048",
       impacts: [
         "Additional NSIP adding to cumulative infrastructure convergence around Walpole",
         "Potential loss of Grade 1 / Grade 2 productive Fenland farmland [VERIFY]",
         "Cumulative impacts on local flood drainage, rural lanes, and open Fenland landscape",
         "Further grid connection works centred on the Walpole hub [VERIFY FROM SCOPING REPORT]"
       ],
-      officialUrl: "",
-      officialLinkLabel: "Longmarsh / PINS Project Page",
+      officialUrl: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110048",
+      officialLinkLabel: "PINS Project Page (EN0110048)",
       includeInBuilder: true
     },
     {
@@ -248,6 +271,54 @@ window.WASP_DATA = {
       summary: "Placeholder entry for published letters to and from the local Member of Parliament and the Department for Energy Security and Net Zero regarding offshore coordination and cumulative impacts.",
       filePath: "",
       fileSize: "Pending upload"
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     4. USEFUL LINKS (SHOWN ON index.html AND evidence.html)
+     ------------------------------------------------------------------------
+     Grouped into Official Planning Inspectorate Pages and Partner Campaigns.
+     All links automatically open in a new tab.
+  */
+  usefulLinks: [
+    {
+      id: "official-pins",
+      eyebrow: "Statutory Portals",
+      heading: "Official Planning Inspectorate (NSIP) Pages",
+      items: [
+        {
+          title: "Eastern Green Link 3 & 4 (Ref: EN0210003)",
+          description: "Pre-examination — registration closes 24 January 2027",
+          url: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0210003"
+        },
+        {
+          title: "Grimsby to Walpole (Ref: EN020036)",
+          description: "Pre-application",
+          url: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN020036"
+        },
+        {
+          title: "Longmarsh Green Energy (Ref: EN0110048)",
+          description: "Pre-application",
+          url: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110048"
+        }
+      ]
+    },
+    {
+      id: "partner-campaigns",
+      eyebrow: "Community Network",
+      heading: "Partner & Local Campaigns",
+      items: [
+        {
+          title: "Stop Longmarsh",
+          description: "Campaign opposing the Longmarsh data centre and solar farm",
+          url: "https://www.stoplongmarsh.com/"
+        },
+        {
+          title: "Lincolnshire Against Needless Destruction (LAND)",
+          description: "Local partner campaign group",
+          url: "https://www.lincsland.co.uk/"
+        }
+      ]
     }
   ]
 };
