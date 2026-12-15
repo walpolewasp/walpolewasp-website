@@ -12,7 +12,8 @@
     projects: [],
     updates: [],
     documents: [],
-    usefulLinks: []
+    usefulLinks: [],
+    submissions: []
   };
 
   /* ------------------------------------------------------------------------
@@ -908,6 +909,250 @@
   }
 
   /* ------------------------------------------------------------------------
+     8. WASP Official Submissions Page (submissions.html)
+  ------------------------------------------------------------------------ */
+  function initSubmissionsPage() {
+    var listEl = document.getElementById("submissions-list");
+    if (!listEl) return;
+
+    var countEl = document.getElementById("submissions-count");
+    var printDocEl = document.getElementById("submission-print-document");
+    var submissions = data.submissions || [];
+
+    if (countEl) {
+      countEl.textContent =
+        "Showing " +
+        submissions.length +
+        " official submission" +
+        (submissions.length === 1 ? "" : "s");
+    }
+
+    if (submissions.length === 0) {
+      listEl.innerHTML =
+        '<div class="card"><p class="text-muted" style="margin-bottom:0;">No official submissions have been published yet. Add entries under <code>submissions</code> in <code>js/site-data.js</code>.</p></div>';
+      return;
+    }
+
+    function renderSubmissionSectionsHtml(sub) {
+      var sectionsHtml = (sub.sections || [])
+        .map(function (sec) {
+          var parasHtml = (sec.paragraphs || [])
+            .map(function (para) {
+              return "<p>" + escapeHtml(para) + "</p>";
+            })
+            .join("");
+          return (
+            '<div class="submission-section">' +
+            "<h3>" +
+            escapeHtml(sec.heading) +
+            "</h3>" +
+            parasHtml +
+            "</div>"
+          );
+        })
+        .join("");
+
+      var declarationHtml = "";
+      if (sub.declaration && sub.declaration.heading) {
+        var declParas = (sub.declaration.paragraphs || [])
+          .map(function (para) {
+            return "<p>" + escapeHtml(para) + "</p>";
+          })
+          .join("");
+        declarationHtml =
+          '<div class="submission-declaration">' +
+          "<h3>" +
+          escapeHtml(sub.declaration.heading) +
+          "</h3>" +
+          declParas +
+          "</div>";
+      }
+
+      return sectionsHtml + declarationHtml;
+    }
+
+    function populatePrintDocument(sub) {
+      if (!printDocEl) return;
+      printDocEl.innerHTML =
+        '<div class="print-document__header">' +
+        "<strong>" +
+        escapeHtml(sub.submittedBy || data.campaign.name) +
+        "</strong> &middot; " +
+        escapeHtml(sub.submissionType || "Official Submission") +
+        " &middot; Ref: " +
+        escapeHtml(sub.projectReference || "N/A") +
+        " &middot; " +
+        escapeHtml(sub.date || "") +
+        "</div>" +
+        '<div class="print-submission-body">' +
+        "<h1>" +
+        escapeHtml(sub.title) +
+        "</h1>" +
+        '<p class="print-submission-meta"><strong>Submitted by:</strong> ' +
+        escapeHtml(sub.submittedBy || data.campaign.name) +
+        "<br><strong>Project:</strong> " +
+        escapeHtml(sub.projectName || sub.title) +
+        " (" +
+        escapeHtml(sub.projectReference || "N/A") +
+        ")<br><strong>Submission Type:</strong> " +
+        escapeHtml(sub.submissionType || "") +
+        "<br><strong>Date:</strong> " +
+        escapeHtml(sub.date || "") +
+        "</p>" +
+        renderSubmissionSectionsHtml(sub) +
+        "</div>";
+    }
+
+    listEl.innerHTML = submissions
+      .map(function (sub, idx) {
+        var bodyId = "submission-body-" + idx;
+        var portalLinkHtml = isSafeExternalUrl(sub.officialUrl)
+          ? '<div><dt>Official Portal</dt><dd><a href="' +
+            escapeHtml(sub.officialUrl.trim()) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(sub.officialLinkLabel || "Official Project Page") +
+            " &#8599;</a></dd></div>"
+          : "";
+
+        return (
+          '<article class="card submission-card" id="' +
+          escapeHtml(sub.id || "submission-" + idx) +
+          '">' +
+          '<div class="submission-card__tags">' +
+          '<span class="badge badge--primary">' +
+          escapeHtml(sub.submissionType || "Official Submission") +
+          "</span>" +
+          '<span class="badge badge--neutral">Ref: ' +
+          escapeHtml(sub.projectReference || "N/A") +
+          "</span>" +
+          '<span class="small-text text-muted">' +
+          escapeHtml(sub.date || "") +
+          "</span>" +
+          "</div>" +
+          '<h2 class="submission-card__title">' +
+          escapeHtml(sub.title) +
+          "</h2>" +
+          '<dl class="project-meta-grid submission-meta">' +
+          "<div><dt>Project Reference</dt><dd>" +
+          escapeHtml(sub.projectReference || "N/A") +
+          "</dd></div>" +
+          "<div><dt>Submission Type</dt><dd>" +
+          escapeHtml(sub.submissionType || "") +
+          "</dd></div>" +
+          "<div><dt>Date</dt><dd>" +
+          escapeHtml(sub.date || "") +
+          "</dd></div>" +
+          portalLinkHtml +
+          "</dl>" +
+          (sub.summary
+            ? '<p class="submission-card__summary">' +
+              escapeHtml(sub.summary) +
+              "</p>"
+            : "") +
+          '<div class="submission-card__actions no-print">' +
+          '<button type="button" class="btn btn--primary" data-toggle-submission="' +
+          idx +
+          '" aria-expanded="false" aria-controls="' +
+          bodyId +
+          '">Read Full Submission</button>' +
+          '<button type="button" class="btn btn--secondary" data-print-submission="' +
+          idx +
+          '">Print / Save as PDF</button>' +
+          "</div>" +
+          '<div class="submission-body is-hidden" id="' +
+          bodyId +
+          '">' +
+          '<div class="submission-document-header">' +
+          "<p><strong>" +
+          escapeHtml(
+            sub.documentHeader ||
+              (sub.submissionType || "Official Submission") +
+                " on behalf of " +
+                (sub.submittedBy || data.campaign.name)
+          ) +
+          "</strong></p>" +
+          "<p><strong>Project:</strong> " +
+          escapeHtml(sub.projectName || sub.title) +
+          " (" +
+          escapeHtml(sub.projectReference || "N/A") +
+          ")</p>" +
+          "</div>" +
+          renderSubmissionSectionsHtml(sub) +
+          '<div class="submission-body__footer no-print">' +
+          '<button type="button" class="btn btn--ghost btn--small" data-toggle-submission="' +
+          idx +
+          '" aria-expanded="true" aria-controls="' +
+          bodyId +
+          '">Hide Full Submission</button>' +
+          '<button type="button" class="btn btn--secondary btn--small" data-print-submission="' +
+          idx +
+          '">Print / Save as PDF</button>' +
+          "</div>" +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    // Default print document to the first submission so browser Ctrl+P works cleanly too
+    populatePrintDocument(submissions[0]);
+
+    listEl.addEventListener("click", function (e) {
+      var toggleBtn = e.target.closest("[data-toggle-submission]");
+      if (toggleBtn) {
+        var idx = parseInt(toggleBtn.getAttribute("data-toggle-submission"), 10);
+        var bodyEl = document.getElementById("submission-body-" + idx);
+        if (!bodyEl) return;
+        var isNowOpen = bodyEl.classList.contains("is-hidden");
+        bodyEl.classList.toggle("is-hidden", !isNowOpen);
+
+        var card = bodyEl.closest(".submission-card");
+        if (card) {
+          var topToggle = card.querySelector(
+            '.submission-card__actions [data-toggle-submission="' + idx + '"]'
+          );
+          if (topToggle) {
+            topToggle.setAttribute("aria-expanded", String(isNowOpen));
+            topToggle.textContent = isNowOpen
+              ? "Hide Full Submission"
+              : "Read Full Submission";
+          }
+        }
+        if (isNowOpen) {
+          populatePrintDocument(submissions[idx]);
+        }
+        return;
+      }
+
+      var printBtn = e.target.closest("[data-print-submission]");
+      if (printBtn) {
+        var printIdx = parseInt(
+          printBtn.getAttribute("data-print-submission"),
+          10
+        );
+        var sub = submissions[printIdx];
+        if (!sub) return;
+        populatePrintDocument(sub);
+        window.print();
+      }
+    });
+
+    // If navigated with a hash matching a submission id, auto-expand it
+    if (window.location.hash) {
+      var targetId = window.location.hash.slice(1);
+      var matchIdx = submissions.findIndex(function (s) {
+        return s.id === targetId;
+      });
+      if (matchIdx !== -1) {
+        var matchToggle = listEl.querySelector(
+          '.submission-card__actions [data-toggle-submission="' + matchIdx + '"]'
+        );
+        if (matchToggle) matchToggle.click();
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Initialise everything on DOM ready
   ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", function () {
@@ -918,5 +1163,6 @@
     initObjectionBuilder();
     initEvidencePage();
     initUsefulLinks();
+    initSubmissionsPage();
   });
 })();
