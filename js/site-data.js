@@ -17,7 +17,7 @@ window.WASP_DATA = {
     name: "Walpole Alliance For Sensible Planning",
     shortName: "WASP",
     email: "info@walpolewasp.org.uk",
-    villages: "Walpole St Andrew, Walpole St Peter, Walpole Cross Keys, and Walpole Highway"
+    villages: "Walpole St Andrew, Walpole St Peter, Walpole Cross Keys, Walpole Highway, Walton Highway, West Walton, and Walsoken"
   },
 
   /* ------------------------------------------------------------------------
@@ -194,7 +194,7 @@ window.WASP_DATA = {
       date: "[VERIFY DATE]",
       category: "Community Hub",
       title: "Central evidence hub launched for the Walpole parishes",
-      summary: "This independent resource brings together project timelines, planning process explanations, and downloadable parish and technical evidence for Walpole St Andrew, Walpole St Peter, Walpole Cross Keys, and Walpole Highway.",
+      summary: "This independent resource brings together project timelines, planning process explanations, and downloadable parish and technical evidence for Walpole St Andrew, Walpole St Peter, Walpole Cross Keys, Walpole Highway, Walton Highway, West Walton, and Walsoken.",
       linkUrl: "evidence.html",
       linkText: "Browse the Evidence Library"
     }

@@ -447,7 +447,7 @@
       shortDesc: "Overlapping abnormal loads and HGV movements on unclassified Fenland roads.",
       paragraph:
         "Cumulative HGV Construction Traffic & Highway Safety:\n" +
-        "Local lanes across Walpole St Andrew, Walpole St Peter, Walpole Cross Keys, and Walpole Highway are narrow, bordered by deep drainage dykes, and frequently used by agricultural machinery, school buses, cyclists, and pedestrians without pavements. Multiple overlapping energy projects using the same rural road network for HGVs and abnormal indivisible loads pose severe highway safety, verge collapse, and congestion risks. [PERSONALISE: Name the specific roads, junctions, or daily journeys you use.]"
+        "Local lanes across Walpole St Andrew, Walpole St Peter, Walpole Cross Keys, Walpole Highway, Walton Highway, West Walton, and Walsoken are narrow, bordered by deep drainage dykes, and frequently used by agricultural machinery, school buses, cyclists, and pedestrians without pavements. Multiple overlapping energy projects using the same rural road network for HGVs and abnormal indivisible loads pose severe highway safety, verge collapse, and congestion risks. [PERSONALISE: Name the specific roads, junctions, or daily journeys you use.]"
     },
     {
       id: "landscape",
