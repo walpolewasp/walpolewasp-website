@@ -236,6 +236,36 @@
 
       if (emptyState) emptyState.classList.add("is-hidden");
 
+      function renderProjectRelatedLinks(p) {
+        var links = [];
+        if (p.relatedLinks && p.relatedLinks.length > 0) {
+          links = p.relatedLinks;
+        } else if (p.briefingUrl) {
+          links = [
+            {
+              url: p.briefingUrl,
+              label: p.briefingLabel || "Explore our Briefing Pack"
+            }
+          ];
+        }
+        if (links.length === 0) return "";
+        return (
+          '<div class="project-briefing-links">' +
+          links
+            .map(function (lnk) {
+              return (
+                '<div class="project-briefing-callout"><a href="' +
+                escapeHtml(lnk.url) +
+                '">' +
+                escapeHtml(lnk.label) +
+                " &rarr;</a></div>"
+              );
+            })
+            .join("") +
+          "</div>"
+        );
+      }
+
       // Render Desktop Table rows
       tableBody.innerHTML = filtered
         .map(function (p) {
@@ -245,15 +275,7 @@
             })
             .join("");
 
-          var briefingCalloutHtml = p.briefingUrl
-            ? '<div class="project-briefing-callout"><a href="' +
-              escapeHtml(p.briefingUrl) +
-              '">' +
-              escapeHtml(
-                p.briefingLabel || "Explore our Briefing Pack"
-              ) +
-              " &rarr;</a></div>"
-            : "";
+          var briefingCalloutHtml = renderProjectRelatedLinks(p);
 
           return (
             "<tr>" +
@@ -306,15 +328,7 @@
             })
             .join("");
 
-          var briefingCalloutHtml = p.briefingUrl
-            ? '<div class="project-briefing-callout"><a href="' +
-              escapeHtml(p.briefingUrl) +
-              '">' +
-              escapeHtml(
-                p.briefingLabel || "Explore our Briefing Pack"
-              ) +
-              " &rarr;</a></div>"
-            : "";
+          var briefingCalloutHtml = renderProjectRelatedLinks(p);
 
           return (
             '<article class="card">' +
@@ -958,6 +972,18 @@
     }
 
     function renderSubmissionSectionsHtml(sub) {
+      var introHtml = "";
+      if (sub.introParagraphs && sub.introParagraphs.length > 0) {
+        introHtml =
+          '<div class="submission-intro">' +
+          sub.introParagraphs
+            .map(function (para) {
+              return "<p>" + escapeHtml(para) + "</p>";
+            })
+            .join("") +
+          "</div>";
+      }
+
       var sectionsHtml = (sub.sections || [])
         .map(function (sec) {
           var parasHtml = (sec.paragraphs || [])
@@ -976,6 +1002,29 @@
         })
         .join("");
 
+      var closingHtml = "";
+      if (sub.closing) {
+        var closingParas = (sub.closing.paragraphs || [])
+          .map(function (para) {
+            return "<p>" + escapeHtml(para) + "</p>";
+          })
+          .join("");
+        var signOffHtml =
+          sub.closing.signOff && sub.closing.signOff.length > 0
+            ? '<p class="submission-signoff">' +
+              sub.closing.signOff.map(escapeHtml).join("<br>") +
+              "</p>"
+            : "";
+        closingHtml =
+          '<div class="submission-closing">' +
+          (sub.closing.heading
+            ? "<h3>" + escapeHtml(sub.closing.heading) + "</h3>"
+            : "") +
+          closingParas +
+          signOffHtml +
+          "</div>";
+      }
+
       var declarationHtml = "";
       if (sub.declaration && sub.declaration.heading) {
         var declParas = (sub.declaration.paragraphs || [])
@@ -992,7 +1041,7 @@
           "</div>";
       }
 
-      return sectionsHtml + declarationHtml;
+      return introHtml + sectionsHtml + closingHtml + declarationHtml;
     }
 
     function populatePrintDocument(sub) {
@@ -1030,6 +1079,16 @@
     listEl.innerHTML = submissions
       .map(function (sub, idx) {
         var bodyId = "submission-body-" + idx;
+        var readLabel = sub.readButtonLabel || "Read Full Submission";
+        var hideLabel = sub.hideButtonLabel || "Hide Full Submission";
+        var submitterBadgeClass =
+          sub.badgeVariant === "amber" ? "badge badge--amber" : "badge badge--primary";
+        var submitterBadgeText =
+          sub.submittedByBadge ||
+          "Submitted by: " + (sub.submittedBy || data.campaign.name);
+        var cardModifier =
+          sub.badgeVariant === "amber" ? " submission-card--parish" : "";
+
         var portalLinkHtml = isSafeExternalUrl(sub.officialUrl)
           ? '<div><dt>Official Portal</dt><dd><a href="' +
             escapeHtml(sub.officialUrl.trim()) +
@@ -1038,12 +1097,41 @@
             " &#8599;</a></dd></div>"
           : "";
 
+        var downloadPdfBtnHtml =
+          sub.pdfUrl && sub.pdfUrl.trim() !== ""
+            ? '<a class="btn btn--secondary" href="' +
+              escapeHtml(sub.pdfUrl.trim()) +
+              '" download>' +
+              escapeHtml(sub.pdfLabel || "Download Original PDF") +
+              "</a>"
+            : "";
+
+        var downloadPdfSmallBtnHtml =
+          sub.pdfUrl && sub.pdfUrl.trim() !== ""
+            ? '<a class="btn btn--secondary btn--small" href="' +
+              escapeHtml(sub.pdfUrl.trim()) +
+              '" download>' +
+              escapeHtml(sub.pdfLabel || "Download Original PDF") +
+              "</a>"
+            : "";
+
+        var docSubheaderHtml = sub.documentSubheader
+          ? "<p><strong>" + escapeHtml(sub.documentSubheader) + "</strong></p>"
+          : "";
+
         return (
-          '<article class="card submission-card" id="' +
+          '<article class="card submission-card' +
+          cardModifier +
+          '" id="' +
           escapeHtml(sub.id || "submission-" + idx) +
           '">' +
           '<div class="submission-card__tags">' +
-          '<span class="badge badge--primary">' +
+          '<span class="' +
+          submitterBadgeClass +
+          '">' +
+          escapeHtml(submitterBadgeText) +
+          "</span>" +
+          '<span class="badge badge--neutral">' +
           escapeHtml(sub.submissionType || "Official Submission") +
           "</span>" +
           '<span class="badge badge--neutral">Ref: ' +
@@ -1057,6 +1145,9 @@
           escapeHtml(sub.title) +
           "</h2>" +
           '<dl class="project-meta-grid submission-meta">' +
+          "<div><dt>Submitted By</dt><dd><strong>" +
+          escapeHtml(sub.submittedBy || data.campaign.name) +
+          "</strong></dd></div>" +
           "<div><dt>Project Reference</dt><dd>" +
           escapeHtml(sub.projectReference || "N/A") +
           "</dd></div>" +
@@ -1078,7 +1169,10 @@
           idx +
           '" aria-expanded="false" aria-controls="' +
           bodyId +
-          '">Read Full Submission</button>' +
+          '">' +
+          escapeHtml(readLabel) +
+          "</button>" +
+          downloadPdfBtnHtml +
           '<button type="button" class="btn btn--secondary" data-print-submission="' +
           idx +
           '">Print / Save as PDF</button>' +
@@ -1095,7 +1189,10 @@
                 (sub.submittedBy || data.campaign.name)
           ) +
           "</strong></p>" +
-          "<p><strong>Project:</strong> " +
+          docSubheaderHtml +
+          "<p><strong>Submitted by:</strong> " +
+          escapeHtml(sub.submittedBy || data.campaign.name) +
+          " &middot; <strong>Project:</strong> " +
           escapeHtml(sub.projectName || sub.title) +
           " (" +
           escapeHtml(sub.projectReference || "N/A") +
@@ -1107,7 +1204,10 @@
           idx +
           '" aria-expanded="true" aria-controls="' +
           bodyId +
-          '">Hide Full Submission</button>' +
+          '">' +
+          escapeHtml(hideLabel) +
+          "</button>" +
+          downloadPdfSmallBtnHtml +
           '<button type="button" class="btn btn--secondary btn--small" data-print-submission="' +
           idx +
           '">Print / Save as PDF</button>' +
@@ -1127,6 +1227,7 @@
         var idx = parseInt(toggleBtn.getAttribute("data-toggle-submission"), 10);
         var bodyEl = document.getElementById("submission-body-" + idx);
         if (!bodyEl) return;
+        var subItem = submissions[idx] || {};
         var isNowOpen = bodyEl.classList.contains("is-hidden");
         bodyEl.classList.toggle("is-hidden", !isNowOpen);
 
@@ -1138,8 +1239,8 @@
           if (topToggle) {
             topToggle.setAttribute("aria-expanded", String(isNowOpen));
             topToggle.textContent = isNowOpen
-              ? "Hide Full Submission"
-              : "Read Full Submission";
+              ? subItem.hideButtonLabel || "Hide Full Submission"
+              : subItem.readButtonLabel || "Read Full Submission";
           }
         }
         if (isNowOpen) {

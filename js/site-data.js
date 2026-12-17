@@ -125,8 +125,16 @@ window.WASP_DATA = {
       ],
       officialUrl: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110048",
       officialLinkLabel: "PINS Project Page (EN0110048)",
-      briefingUrl: "evidence.html#data-centres-briefing",
-      briefingLabel: "Explore our Data Centres Audio Overview, Infographic & Briefing Note",
+      relatedLinks: [
+        {
+          url: "evidence.html#data-centres-briefing",
+          label: "Explore our Data Centres Audio Overview, Infographic & Briefing Note"
+        },
+        {
+          url: "submissions.html#walpole-parish-council-longmarsh-scoping",
+          label: "Read Walpole Parish Council's EIA Scoping Response"
+        }
+      ],
       includeInBuilder: true
     },
     {
@@ -220,15 +228,15 @@ window.WASP_DATA = {
   */
   documents: [
     {
-      id: "sample-parish-submission",
-      title: "Sample Parish Consultation Submission (Placeholder PDF)",
+      id: "walpole-parish-council-longmarsh-scoping-pdf",
+      title: "Walpole Parish Council Response: Longmarsh Green Energy EIA Scoping Consultation (EN0110048)",
       category: "Parish Submissions",
-      date: "[VERIFY DATE]",
-      author: "Walpole Parish Working Group (Sample Template)",
-      project: "Grimsby to Walpole / Cumulative Hub",
-      summary: "Sample placeholder PDF stored in /documents demonstrating how parish submissions, technical briefs, and letters download directly from the Evidence Library. Replace this entry once your first verified PDF is uploaded.",
-      filePath: "documents/sample-parish-submission-placeholder.pdf",
-      fileSize: "PDF (Sample)"
+      date: "Response to 23 October 2026 PINS Consultation",
+      author: "Walpole Parish Council",
+      project: "Longmarsh Green Energy Project (EN0110048)",
+      summary: "Formal Environmental Statement Scoping Consultation Response submitted by Walpole Parish Council setting out 13 key assessment areas including landscape and visual impact, noise, ecology, flood risk and data centre water consumption, traffic, cumulative impacts, productive agricultural land loss, and BESS fire safety.",
+      filePath: "documents/EN0110048-000015-Walpole%20Parish%20Council%20Redacted.pdf",
+      fileSize: "PDF (166 KB)"
     },
     {
       id: "placeholder-council-response",
@@ -401,6 +409,132 @@ window.WASP_DATA = {
         heading: "Declaration of AI Use",
         paragraphs: [
           "In accordance with Planning Inspectorate guidance on the use of artificial intelligence in casework evidence, AI tools (Google Gemini Notebook and Gemini Neon) were used to assist in locating, extracting, and cross-referencing factual information from the Applicant's published DCO documents and to help structure and distil paragraphs 1 to 8 above. All document references, figures, and factual statements have been independently checked against the published application documents, and Walpole Alliance for Sensible Planning takes full responsibility for the accuracy and content of this representation."
+        ]
+      }
+    },
+    {
+      id: "walpole-parish-council-longmarsh-scoping",
+      title: "Walpole Parish Council Response: Longmarsh Green Energy EIA Scoping Consultation",
+      projectName: "Longmarsh Green Energy",
+      projectReference: "EN0110048",
+      submissionType: "EIA Scoping Consultation Response",
+      date: "Response to 23 October 2026 PINS Letter",
+      submittedBy: "Walpole Parish Council",
+      submittedByBadge: "Official Parish Council Submission",
+      badgeVariant: "amber",
+      readButtonLabel: "Read Full Response",
+      hideButtonLabel: "Hide Full Response",
+      pdfUrl: "documents/EN0110048-000015-Walpole%20Parish%20Council%20Redacted.pdf",
+      pdfLabel: "Download Original PDF (166 KB)",
+      documentHeader:
+        "Re: EN0110048 LONGMARSH GREEN ENERGY – EIA SCOPING AND CONSULTATION AND REGULATION 11 NOTIFICATION",
+      documentSubheader:
+        "WALPOLE PARISH COUNCIL – FORMAL ENVIRONMENTAL STATEMENT SCOPING CONSULTATION RESPONSE",
+      summary:
+        "Formal Environmental Statement Scoping Consultation Response submitted by Walpole Parish Council (official Parish Council document, published by PINS as EN0110048-000015) requesting comprehensive assessment across 13 topics including landscape and visual impact, noise, ecology, flood risk and data centre water scarcity, rural traffic, cumulative effects, Grade 1/2 agricultural land loss, holistic data centre and BESS safety, and reasonable site alternatives.",
+      officialUrl:
+        "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110048",
+      officialLinkLabel: "Planning Inspectorate Project Page (EN0110048)",
+      introParagraphs: [
+        "On behalf of Walpole Parish Council, I am writing in response to the Planning Inspectorate’s letter dated 23 October 2026 concerning the Environmental Impact Assessment scoping consultation for the proposed Longmarsh Green Energy development by EPL Norfolk Limited.",
+        "The Parish Council wishes to register its concerns regarding the potential environmental, landscape, agricultural, infrastructure, and community impacts of this proposal. We request that the Planning Inspectorate ensures that the Environmental Statement provides a comprehensive, transparent and evidence-based assessment of all potentially significant impacts arising from the development, including its associated infrastructure and cumulative impacts. Walpole Parish Council are under pressure from National Grid developments and this is having a serious impact on our agricultural land and residents who are seeing a loss in the values of their homes. Concerns already raised with our M.P James Wild including the loss of food production.",
+        "The Parish Council recognises the importance of assessing the proposal thoroughly at this stage and asks that the following matters are expressly addressed in the Scoping Opinion."
+      ],
+      sections: [
+        {
+          heading: "1. Landscape character and visual impact",
+          paragraphs: [
+            "The applicant should provide a thorough assessment of the effects of the development on the rural character and landscape of the surrounding area. This should include views from residential properties, public rights of way, local roads and other sensitive locations.",
+            "The assessment should consider all associated infrastructure, including substations, buildings, battery storage facilities, electrical connections, security fencing and lighting. Verified photomontages and visualisations should be provided from representative viewpoints, including views at night where lighting may affect residential amenity or the rural landscape."
+          ]
+        },
+        {
+          heading: "2. Residential amenity, noise and vibration",
+          paragraphs: [
+            "The Environmental Statement should assess noise and vibration arising from construction, operation, and subsequent decommissioning. This should include construction machinery, heavy goods vehicles, battery installations, cooling equipment, transformers, substations, standby generators and other operational plant, where applicable. Particular attention should be given to night-time noise, low-frequency and tonal noise, sleep disturbance and the combined effects of multiple noise sources. The assessment should identify nearby sensitive receptors and set out specific, enforceable mitigation measures where required."
+          ]
+        },
+        {
+          heading: "3. Ecology, wildlife and biodiversity",
+          paragraphs: [
+            "The applicant should undertake appropriate ecological surveys to establish the existing environmental conditions and identify protected species, priority habitats, breeding and wintering birds, bats and other relevant wildlife. The assessment should consider habitat loss, fragmentation, disturbance, impacts on wildlife corridors and effects on designated sites. Surveys should be undertaken at appropriate times of year and be sufficiently comprehensive to support reliable conclusions. The Council requests that the Environmental Statement clearly explains how biodiversity impacts will be avoided, minimised and, where necessary, compensated for, with details of monitoring and long-term management."
+          ]
+        },
+        {
+          heading: "4. Flood risk, drainage and water resources",
+          paragraphs: [
+            "The applicant should provide a comprehensive assessment of flood risk, surface-water drainage, groundwater and water quality. This should consider existing drainage conditions, local watercourses, extreme rainfall events and the effects of climate change.",
+            "The assessment should examine whether site preparation, construction, changes in land management and associated infrastructure could increase surface-water runoff or affect neighbouring properties, agricultural land or watercourses. The Parish Council requests that the applicant demonstrate how any flood risk will be managed and how an increase in flood risk elsewhere will be avoided. The assessment should also address local water supply capacity issues given the high water consumption by data centres and the existing and projected national water scarcity."
+          ]
+        },
+        {
+          heading: "5. Traffic, access and highway safety",
+          paragraphs: [
+            "The Environmental Statement should identify the proposed construction access arrangements and traffic routes and assess their suitability for the anticipated volume and type of traffic. This should include heavy goods vehicles, abnormal loads, workforce movements and deliveries of plant and equipment. The assessment should consider road safety, congestion, the suitability of rural roads and junctions, pedestrian and cyclist safety, damage to road surfaces, dust and noise. A detailed construction traffic management plan should be provided, including proposed routes, working hours, delivery arrangements and measures to minimise disruption to local communities."
+          ]
+        },
+        {
+          heading: "6. Cumulative environmental effects",
+          paragraphs: [
+            "The applicant should assess the combined effects of the proposed development alongside other relevant existing, approved and reasonably foreseeable developments and infrastructure projects of scale. This should include cumulative impacts on landscape character, residential amenity, agricultural capacity, ecology, water resources, drainage, traffic and local infrastructure. The assessment should not consider individual elements of the proposal in isolation where their combined effects could be significant. The geographical scope and assumptions used for the cumulative assessment should be clearly explained and justified."
+          ]
+        },
+        {
+          heading: "7. Agricultural land and soil quality",
+          paragraphs: [
+            "The applicant should clearly identify and quantify the productive agricultural land and soil resources that would be affected by the development, including the quality of the agricultural land and its existing use. It should quantify the annual agricultural tonnage outputs of the land that would be lost to agriculture if the development were to proceed, the cost and viability of alternative supply routes, and their national strategic impact. The assessment should also address soil compaction, soil removal, drainage changes, construction impacts and the potential permanent loss of productive agricultural land, where relevant. It should also explain how soil resources will be protected during construction and how land will be restored following decommissioning."
+          ]
+        },
+        {
+          heading: "8. Air quality, dust and construction disturbance",
+          paragraphs: [
+            "The Environmental Statement should assess dust, particulate matter and exhaust emissions associated with construction and construction traffic. It should identify sensitive receptors and explain how dust and air-quality impacts will be controlled and monitored. The assessment should also consider the combined effects of construction noise, dust, traffic and other disturbances on residents and local businesses."
+          ]
+        },
+        {
+          heading: "9. Data centre, battery storage and associated infrastructure",
+          paragraphs: [
+            "The Parish Council expects the Environmental Statement to assess the entire proposed development as an integrated holistic project, including solar generation, gross and net energy consumption, water consumption, battery energy storage, the data centre and all associated electrical and supporting infrastructure, insofar as these form part of the proposal. The assessment should assess the capacity and suitability of the wider infrastructural framework into which the proposed development would have to be accommodated and integrated. The assessment should consider the combined demands and effects of these components, including operational noise, lighting, cooling equipment, standby generators, heat rejection, traffic, water consumption and any other relevant environmental effects. For battery storage, the applicant should assess credible accident and emergency scenarios, including fire, smoke, contaminated firefighting water and risks to nearby receptors, together with proposed prevention, containment and emergency-response arrangements."
+          ]
+        },
+        {
+          heading: "10. Alternatives and mitigation",
+          paragraphs: [
+            "The applicant should provide a clear explanation of the reasonable alternatives considered, including alternative layouts, locations and infrastructure arrangements where relevant. The Environmental Statement should explain how environmental constraints and local impacts have informed the selection and design of the proposal and how significant adverse effects will be avoided or reduced. The Parish Council would expect the Environmental Statement to contain an options analysis that would clearly demonstrate that there is no other reasonably available/located alternative site/s and that the applicant’s chosen site is the most sustainable, environmentally friendly, least harmful and policy compliant option available. Any mitigation measures relied upon should be specific, practical, deliverable and capable of being secured and monitored. The Parish Council asks that potentially significant effects are not excluded from assessment merely because mitigation may be considered at a later stage."
+          ]
+        },
+        {
+          heading: "11. Decommissioning and restoration",
+          paragraphs: [
+            "The assessment should address the environmental effects of decommissioning and the eventual restoration of the site. This should include the removal of infrastructure, waste management, protection of soil and water resources, restoration of agricultural land where applicable, and the long-term management of the site. The applicant should explain how restoration obligations will be secured and how compliance will be monitored."
+          ]
+        },
+        {
+          heading: "12. Local knowledge, engagement, and meaningful consultation",
+          paragraphs: [
+            "The Parish Council requests that the applicant takes proper account of relevant local knowledge and information about the proposed development sites and their surrounding areas. This should include local environmental sensitivities, drainage concerns, road conditions, residential receptors, public rights of way, landscape views and other relevant community interests. The applicant should engage meaningfully with the Borough Council, Parish Councils, and local residents groups as further information and detailed proposals become available. The Parish Council also expects that relevant consultation responses and local evidence are demonstrably taken into account when finalising the Environmental Statement."
+          ]
+        },
+        {
+          heading: "13. Baseline information, assessment uncertainty and monitoring",
+          paragraphs: [
+            "The Environmental Statement should be based on reliable, up-to-date baseline information and appropriate survey work. Where information may be incomplete, where assumptions have been made or where uncertainty remains, these limitations should be clearly identified and justified. The applicant should explain how uncertainty will be addressed and should not defer the assessment of potentially significant effects where sufficient information can reasonably be obtained before submission of the application.",
+            "Proposed monitoring arrangements should be proportionate to the identified risks and should explain how non-compliance or unexpected adverse effects will be addressed."
+          ]
+        }
+      ],
+      closing: {
+        heading: "Conclusion & Reservation of Position",
+        paragraphs: [
+          "Walpole Parish Council requests that the Planning Inspectorate ensures that these issues are expressly considered in the Scoping Opinion and that the applicant is required to provide sufficient information in the Environmental Statement to allow the likely significant effects of the proposed development to be properly assessed.",
+          "The Parish Council is particularly concerned that the full development and associated infrastructure impacts, costs, and on-costs are assessed together, that cumulative effects are not overlooked, and that the potential consequences for local residents, rural roads, landscape character, biodiversity, energy consumption, agricultural land usage, and water resource capacity are fully investigated. The Council considers it essential that the Environmental Statement provides a robust basis for understanding the scale and significance of the potential impacts and the effectiveness of any proposed mitigation.",
+          "This representation concerns the scope and content of the Environmental Statement at the current pre-application stage. The Parish Council reserves its position on the merits of the final development proposal and its right to submit further representations when the detailed application and supporting documents become available.",
+          "Please acknowledge receipt of this representation and ensure that it is taken into account when preparing the Scoping Opinion for the proposed Longmarsh Green Energy development, reference EN0110048."
+        ],
+        signOff: [
+          "Yours faithfully,",
+          "Parish Clerk",
+          "For and on behalf of Walpole Council"
         ]
       }
     }

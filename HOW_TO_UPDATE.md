@@ -93,7 +93,7 @@ Setting `includeInBuilder: false` removes it from the Objection Builder so resid
 ## (c) Adding a PDF to the Evidence Library
 
 1. **Name your PDF cleanly:** Use lowercase letters, numbers, and hyphens with **no spaces** (for example: `walpole-st-peter-parish-response-2026.pdf`).
-2. **Copy the PDF into the `documents` folder** inside this website folder (right next to `sample-parish-submission-placeholder.pdf`).
+2. **Copy the PDF into the `documents` folder** inside this website folder.
 3. Open `js/site-data.js` and scroll to section `3. EVIDENCE & DOCUMENT LIBRARY`.
 4. Copy and paste this template at the **top** of the `documents: [` list (so the newest document appears first):
 
