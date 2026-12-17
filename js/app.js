@@ -13,7 +13,8 @@
     updates: [],
     documents: [],
     usefulLinks: [],
-    submissions: []
+    submissions: [],
+    briefingPacks: []
   };
 
   /* ------------------------------------------------------------------------
@@ -244,6 +245,16 @@
             })
             .join("");
 
+          var briefingCalloutHtml = p.briefingUrl
+            ? '<div class="project-briefing-callout"><a href="' +
+              escapeHtml(p.briefingUrl) +
+              '">' +
+              escapeHtml(
+                p.briefingLabel || "Explore our Briefing Pack"
+              ) +
+              " &rarr;</a></div>"
+            : "";
+
           return (
             "<tr>" +
             "<td>" +
@@ -275,7 +286,9 @@
             "</td>" +
             '<td><ul class="impact-list">' +
             impactsHtml +
-            "</ul></td>" +
+            "</ul>" +
+            briefingCalloutHtml +
+            "</td>" +
             "<td>" +
             renderOfficialLink(p) +
             "</td>" +
@@ -292,6 +305,16 @@
               return "<li>" + escapeHtml(item) + "</li>";
             })
             .join("");
+
+          var briefingCalloutHtml = p.briefingUrl
+            ? '<div class="project-briefing-callout"><a href="' +
+              escapeHtml(p.briefingUrl) +
+              '">' +
+              escapeHtml(
+                p.briefingLabel || "Explore our Briefing Pack"
+              ) +
+              " &rarr;</a></div>"
+            : "";
 
           return (
             '<article class="card">' +
@@ -329,6 +352,7 @@
             '<ul class="impact-list">' +
             impactsHtml +
             "</ul>" +
+            briefingCalloutHtml +
             "</article>"
           );
         })
@@ -1153,6 +1177,333 @@
   }
 
   /* ------------------------------------------------------------------------
+     9. Briefing Packs on Evidence Library (evidence.html#data-centres-briefing)
+  ------------------------------------------------------------------------ */
+  function initBriefingPacks() {
+    var container = document.getElementById("briefing-packs-container");
+    if (!container) return;
+
+    var printDocEl = document.getElementById("briefing-print-document");
+    var packs = data.briefingPacks || [];
+    if (packs.length === 0) {
+      container.innerHTML = "";
+      return;
+    }
+
+    function formatListItemText(text) {
+      var str = String(text || "");
+      var colonIdx = str.indexOf(":");
+      if (colonIdx > 0 && colonIdx <= 70) {
+        var prefix = str.slice(0, colonIdx);
+        if (prefix.indexOf("http") === -1 && prefix.indexOf(".") === -1) {
+          return (
+            "<strong>" +
+            escapeHtml(prefix) +
+            ":</strong>" +
+            escapeHtml(str.slice(colonIdx + 1))
+          );
+        }
+      }
+      return escapeHtml(str);
+    }
+
+    function renderBriefingSectionsHtml(pack) {
+      return (pack.sections || [])
+        .map(function (sec) {
+          var blocksHtml = (sec.blocks || [])
+            .map(function (block) {
+              if (block.type === "subheading") {
+                return (
+                  '<h4 class="briefing-subheading">' +
+                  escapeHtml(block.text) +
+                  "</h4>"
+                );
+              }
+              if (block.type === "paragraph") {
+                return "<p>" + escapeHtml(block.text) + "</p>";
+              }
+              if (block.type === "bullets") {
+                var items = (block.items || [])
+                  .map(function (item) {
+                    return "<li>" + formatListItemText(item) + "</li>";
+                  })
+                  .join("");
+                return '<ul class="briefing-list">' + items + "</ul>";
+              }
+              if (block.type === "ordered") {
+                var oItems = (block.items || [])
+                  .map(function (item) {
+                    return "<li>" + formatListItemText(item) + "</li>";
+                  })
+                  .join("");
+                return '<ol class="briefing-list">' + oItems + "</ol>";
+              }
+              if (block.type === "table") {
+                var headCells = (block.headers || [])
+                  .map(function (h) {
+                    return '<th scope="col">' + escapeHtml(h) + "</th>";
+                  })
+                  .join("");
+                var bodyRows = (block.rows || [])
+                  .map(function (row) {
+                    var cells = (row || [])
+                      .map(function (c, cIdx) {
+                        if (cIdx === 0) {
+                          return "<td><strong>" + escapeHtml(c) + "</strong></td>";
+                        }
+                        return "<td>" + escapeHtml(c) + "</td>";
+                      })
+                      .join("");
+                    return "<tr>" + cells + "</tr>";
+                  })
+                  .join("");
+                return (
+                  '<div class="table-wrap briefing-table-wrap">' +
+                  '<table class="data-table briefing-table">' +
+                  "<thead><tr>" +
+                  headCells +
+                  "</tr></thead>" +
+                  "<tbody>" +
+                  bodyRows +
+                  "</tbody>" +
+                  "</table></div>"
+                );
+              }
+              return "";
+            })
+            .join("");
+
+          return (
+            '<div class="submission-section briefing-section">' +
+            "<h3>" +
+            escapeHtml(sec.heading) +
+            "</h3>" +
+            blocksHtml +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+
+    function populateBriefingPrintDocument(pack) {
+      if (!printDocEl) return;
+      printDocEl.innerHTML =
+        '<div class="print-document__header">' +
+        "<strong>" +
+        escapeHtml(data.campaign.name) +
+        "</strong> &middot; " +
+        escapeHtml(pack.badgeLabel || "Evidence Briefing") +
+        " &middot; " +
+        escapeHtml(pack.date || "") +
+        "</div>" +
+        '<div class="print-submission-body">' +
+        "<h1>" +
+        escapeHtml(pack.title) +
+        "</h1>" +
+        '<p class="print-submission-meta"><strong>Subtitle:</strong> ' +
+        escapeHtml(pack.subtitle || "") +
+        "<br><strong>Date:</strong> " +
+        escapeHtml(pack.date || "") +
+        "<br><strong>Scope &amp; Methodology:</strong> " +
+        escapeHtml(pack.scope || "") +
+        "</p>" +
+        renderBriefingSectionsHtml(pack) +
+        "</div>";
+    }
+
+    container.innerHTML = packs
+      .map(function (pack, idx) {
+        var bodyId = "briefing-note-body-" + idx;
+        var audioHtml = "";
+        if (pack.audio && pack.audio.src) {
+          audioHtml =
+            '<article class="card card--action briefing-audio-card">' +
+            '<span class="eyebrow">Audio Overview &middot; ' +
+            escapeHtml(pack.audio.fileSize || "M4A Audio") +
+            "</span>" +
+            "<h3>" +
+            escapeHtml(pack.audio.title) +
+            "</h3>" +
+            "<p>" +
+            escapeHtml(pack.audio.description) +
+            "</p>" +
+            '<audio class="briefing-audio-player" controls preload="metadata">' +
+            '<source src="' +
+            escapeHtml(pack.audio.src) +
+            '" type="' +
+            escapeHtml(pack.audio.mimeType || "audio/mp4") +
+            '">' +
+            'Your browser does not support embedded audio. <a href="' +
+            escapeHtml(pack.audio.src) +
+            '" download>Download the M4A audio overview</a>.' +
+            "</audio>" +
+            "</article>";
+        }
+
+        var infographicHtml = "";
+        if (pack.infographic && pack.infographic.src) {
+          infographicHtml =
+            '<article class="card card--action briefing-infographic-card">' +
+            '<span class="eyebrow">Visual Infographic &middot; Click Image to Zoom</span>' +
+            "<h3>" +
+            escapeHtml(pack.infographic.title) +
+            "</h3>" +
+            "<p>" +
+            escapeHtml(pack.infographic.description) +
+            "</p>" +
+            '<figure class="briefing-infographic-figure">' +
+            '<a class="briefing-infographic-link" href="' +
+            escapeHtml(pack.infographic.src) +
+            '" target="_blank" rel="noopener noreferrer" title="Open full-size infographic in a new tab">' +
+            '<img src="' +
+            escapeHtml(pack.infographic.src) +
+            '" alt="' +
+            escapeHtml(pack.infographic.alt || pack.infographic.title) +
+            '" loading="lazy">' +
+            "</a>" +
+            '<figcaption class="briefing-infographic-caption">' +
+            '<span class="small-text text-muted">Click the infographic to open the full-resolution image in a new tab and zoom in.</span>' +
+            '<a class="btn btn--secondary btn--small" href="' +
+            escapeHtml(pack.infographic.src) +
+            '" target="_blank" rel="noopener noreferrer">Open Full-Size Image &#8599;</a>' +
+            "</figcaption>" +
+            "</figure>" +
+            "</article>";
+        }
+
+        var consultationMetaHtml = isSafeExternalUrl(pack.relatedConsultationUrl)
+          ? '<div><dt>Related Consultation</dt><dd><a href="' +
+            escapeHtml(pack.relatedConsultationUrl.trim()) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(
+              pack.relatedConsultationLabel || "Official GOV.UK Consultation"
+            ) +
+            " &#8599;</a></dd></div>"
+          : "";
+
+        var noteHtml =
+          '<article class="card submission-card briefing-note-card">' +
+          '<div class="submission-card__tags">' +
+          '<span class="badge badge--primary">' +
+          escapeHtml(pack.badgeLabel || "Evidence Briefing") +
+          "</span>" +
+          '<span class="badge badge--neutral">15 Verified Sources</span>' +
+          '<span class="small-text text-muted">' +
+          escapeHtml(pack.date || "") +
+          "</span>" +
+          "</div>" +
+          '<h3 class="submission-card__title">' +
+          escapeHtml(pack.title) +
+          "</h3>" +
+          '<dl class="project-meta-grid submission-meta">' +
+          "<div><dt>Prepared For</dt><dd>" +
+          escapeHtml(pack.subtitle || "") +
+          "</dd></div>" +
+          "<div><dt>Evidence Base</dt><dd>" +
+          escapeHtml(pack.sourcesSummary || "") +
+          "</dd></div>" +
+          "<div><dt>Date</dt><dd>" +
+          escapeHtml(pack.date || "") +
+          "</dd></div>" +
+          consultationMetaHtml +
+          "</dl>" +
+          (pack.noteSummary
+            ? '<p class="submission-card__summary">' +
+              escapeHtml(pack.noteSummary) +
+              "</p>"
+            : "") +
+          '<div class="submission-card__actions no-print">' +
+          '<button type="button" class="btn btn--primary" data-toggle-briefing="' +
+          idx +
+          '" aria-expanded="false" aria-controls="' +
+          bodyId +
+          '">Read Full Briefing Note</button>' +
+          '<button type="button" class="btn btn--secondary" data-print-briefing="' +
+          idx +
+          '">Print / Save as PDF</button>' +
+          "</div>" +
+          '<div class="submission-body briefing-body is-hidden" id="' +
+          bodyId +
+          '">' +
+          '<div class="submission-document-header">' +
+          "<p><strong>" +
+          escapeHtml(pack.title) +
+          "</strong></p>" +
+          "<p>" +
+          escapeHtml(pack.subtitle || "") +
+          "</p>" +
+          '<p class="small-text" style="margin-top:0.4rem;"><strong>Scope &amp; Methodology:</strong> ' +
+          escapeHtml(pack.scope || "") +
+          "</p>" +
+          "</div>" +
+          renderBriefingSectionsHtml(pack) +
+          '<div class="submission-body__footer no-print">' +
+          '<button type="button" class="btn btn--ghost btn--small" data-toggle-briefing="' +
+          idx +
+          '" aria-expanded="true" aria-controls="' +
+          bodyId +
+          '">Hide Full Briefing Note</button>' +
+          '<button type="button" class="btn btn--secondary btn--small" data-print-briefing="' +
+          idx +
+          '">Print / Save as PDF</button>' +
+          "</div>" +
+          "</div>" +
+          "</article>";
+
+        return (
+          '<div class="briefing-pack-stack">' +
+          audioHtml +
+          infographicHtml +
+          noteHtml +
+          "</div>"
+        );
+      })
+      .join("");
+
+    populateBriefingPrintDocument(packs[0]);
+
+    container.addEventListener("click", function (e) {
+      var toggleBtn = e.target.closest("[data-toggle-briefing]");
+      if (toggleBtn) {
+        var idx = parseInt(toggleBtn.getAttribute("data-toggle-briefing"), 10);
+        var bodyEl = document.getElementById("briefing-note-body-" + idx);
+        if (!bodyEl) return;
+        var isNowOpen = bodyEl.classList.contains("is-hidden");
+        bodyEl.classList.toggle("is-hidden", !isNowOpen);
+
+        var card = bodyEl.closest(".briefing-note-card");
+        if (card) {
+          var topToggle = card.querySelector(
+            '.submission-card__actions [data-toggle-briefing="' + idx + '"]'
+          );
+          if (topToggle) {
+            topToggle.setAttribute("aria-expanded", String(isNowOpen));
+            topToggle.textContent = isNowOpen
+              ? "Hide Full Briefing Note"
+              : "Read Full Briefing Note";
+          }
+        }
+        if (isNowOpen) {
+          populateBriefingPrintDocument(packs[idx]);
+        }
+        return;
+      }
+
+      var printBtn = e.target.closest("[data-print-briefing]");
+      if (printBtn) {
+        var printIdx = parseInt(
+          printBtn.getAttribute("data-print-briefing"),
+          10
+        );
+        var pack = packs[printIdx];
+        if (!pack) return;
+        populateBriefingPrintDocument(pack);
+        window.print();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Initialise everything on DOM ready
   ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", function () {
@@ -1164,5 +1515,6 @@
     initEvidencePage();
     initUsefulLinks();
     initSubmissionsPage();
+    initBriefingPacks();
   });
 })();

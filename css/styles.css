@@ -1261,6 +1261,122 @@ li {
 }
 
 /* ==========================================================================
+   Data Centres Briefing Pack (evidence.html#data-centres-briefing)
+   & Project Briefing Callout (projects.html)
+   ========================================================================== */
+.briefing-pack-section {
+  padding-top: 0;
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.briefing-pack-stack {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.briefing-audio-player {
+  width: 100%;
+  margin-top: 0.35rem;
+  border-radius: var(--radius-sm);
+}
+
+.briefing-infographic-figure {
+  margin: 0.25rem 0 0;
+}
+
+.briefing-infographic-link {
+  display: block;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.briefing-infographic-link:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.briefing-infographic-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.briefing-infographic-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 0.85rem;
+}
+
+.briefing-body {
+  max-width: 100%;
+}
+
+.briefing-body .submission-document-header,
+.briefing-body .briefing-section p,
+.briefing-body .briefing-list {
+  max-width: 78ch;
+}
+
+.briefing-subheading {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 1.15rem 0 0.45rem;
+}
+
+.briefing-list {
+  margin: 0.45rem 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.briefing-list li {
+  line-height: 1.7;
+  margin-bottom: 0.55rem;
+}
+
+.briefing-list li:last-child {
+  margin-bottom: 0;
+}
+
+.briefing-table-wrap {
+  margin: 1rem 0 0.5rem;
+}
+
+.briefing-table th,
+.briefing-table td {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.project-briefing-callout {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  background-color: var(--color-primary-soft);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.project-briefing-callout a {
+  text-decoration: none;
+  color: var(--color-primary-dark);
+}
+
+.project-briefing-callout a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
    Site Footer
    ========================================================================== */
 .site-footer {
@@ -1502,5 +1618,21 @@ li {
 
   .print-submission-body .submission-declaration p {
     color: #222222;
+  }
+
+  .print-submission-body .briefing-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    margin-top: 0.5rem;
+  }
+
+  .print-submission-body .briefing-table th,
+  .print-submission-body .briefing-table td {
+    border: 1px solid #888888;
+    padding: 0.3rem 0.4rem;
+    text-align: left;
+    color: #000000;
   }
 }

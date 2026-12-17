@@ -50,8 +50,27 @@
     </section>
 
     <div class="container">
+      <!-- Featured Data Centres Briefing Pack (populated from js/site-data.js) -->
+      <section class="section briefing-pack-section no-print" id="data-centres-briefing" aria-labelledby="data-centres-briefing-heading">
+        <div class="section-header">
+          <h2 id="data-centres-briefing-heading">Data Centres Briefing Pack</h2>
+          <span class="small-text text-muted">Audio overview, clickable infographic, and full evidence briefing</span>
+        </div>
+
+        <div id="briefing-packs-container">
+          <div class="card">
+            <p class="text-muted" style="margin-bottom:0;">Loading Data Centres Briefing Pack&hellip;</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-header no-print">
+        <h2 id="document-archive-heading">Searchable Document Archive</h2>
+        <span class="small-text text-muted">Filter local evidence by category or keyword</span>
+      </div>
+
       <!-- Search and Category Filter Controls -->
-      <div class="controls-bar" aria-label="Search and filter documents">
+      <div class="controls-bar no-print" aria-label="Search and filter documents">
         <div class="search-field">
           <label class="sr-only" for="evidence-search">Search evidence documents</label>
           <input
@@ -71,24 +90,24 @@
         </div>
       </div>
 
-      <p class="small-text text-muted" id="evidence-count" aria-live="polite" style="margin-bottom:1rem;"></p>
+      <p class="small-text text-muted no-print" id="evidence-count" aria-live="polite" style="margin-bottom:1rem;"></p>
 
       <!-- Document List (populated from js/site-data.js) -->
-      <div class="evidence-list" id="evidence-list">
+      <div class="evidence-list no-print" id="evidence-list">
         <div class="card">
           <p class="text-muted">Loading documents&hellip;</p>
         </div>
       </div>
 
       <!-- Empty Search State -->
-      <div class="card is-hidden" id="evidence-empty">
+      <div class="card is-hidden no-print" id="evidence-empty">
         <h3>No matching documents found</h3>
         <p class="text-muted" style="margin-bottom:0;">
           Try clearing your search term or selecting <strong>All</strong> categories above.
         </p>
       </div>
 
-      <section class="section" id="useful-links" aria-labelledby="useful-links-heading">
+      <section class="section no-print" id="useful-links" aria-labelledby="useful-links-heading">
         <div class="section-header">
           <h2 id="useful-links-heading">Useful Links</h2>
           <span class="small-text text-muted">Official Planning Inspectorate pages and partner local campaigns</span>
@@ -132,7 +151,7 @@
         </div>
       </section>
 
-      <section class="section">
+      <section class="section no-print">
         <div class="callout">
           <h2 style="font-size:1.15rem;">Have verified local evidence to share?</h2>
           <p>
@@ -140,6 +159,9 @@
           </p>
         </div>
       </section>
+
+      <!-- Clean print-only container populated when user clicks Print / Save as PDF -->
+      <section class="print-document print-document--submission" id="briefing-print-document" aria-hidden="true"></section>
     </div>
   </main>
 
