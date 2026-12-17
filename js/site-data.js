@@ -333,6 +333,11 @@ window.WASP_DATA = {
           title: "Lincolnshire Against Needless Destruction (LAND)",
           description: "Local partner campaign group",
           url: "https://www.lincsland.co.uk/"
+        },
+        {
+          title: "SNORE (Suffolk & Norfolk Oppose Renewable Eyesores)",
+          description: "Guides and information on large-scale solar, wind, and pylon proposals across Suffolk and Norfolk.",
+          url: "https://www.snore.community/"
         }
       ]
     }
