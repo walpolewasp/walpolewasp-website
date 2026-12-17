@@ -104,6 +104,12 @@ window.WASP_DATA = {
       ],
       officialUrl: "https://planninginspectorate.gov.uk",
       officialLinkLabel: "Planning Inspectorate (Have your say)",
+      relatedLinks: [
+        {
+          url: "evidence.html#egl-impact-briefing",
+          label: "View our EGL 3 & 4 Impact Briefing Infographic"
+        }
+      ],
       includeInBuilder: true
     },
     {
