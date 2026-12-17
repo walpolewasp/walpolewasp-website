@@ -1420,7 +1420,7 @@
           audioHtml =
             '<article class="card card--action briefing-audio-card">' +
             '<span class="eyebrow">Audio Overview &middot; ' +
-            escapeHtml(pack.audio.fileSize || "M4A Audio") +
+            escapeHtml(pack.audio.fileSize || "Audio") +
             "</span>" +
             "<h3>" +
             escapeHtml(pack.audio.title) +
@@ -1432,11 +1432,11 @@
             '<source src="' +
             escapeHtml(pack.audio.src) +
             '" type="' +
-            escapeHtml(pack.audio.mimeType || "audio/mp4") +
+            escapeHtml(pack.audio.mimeType || "audio/wav") +
             '">' +
             'Your browser does not support embedded audio. <a href="' +
             escapeHtml(pack.audio.src) +
-            '" download>Download the M4A audio overview</a>.' +
+            '" download>Download the audio overview</a>.' +
             "</audio>" +
             "</article>";
         }

@@ -571,9 +571,9 @@ window.WASP_DATA = {
     "audio":  {
                   "title":  "The UK Data Centre Land Grab (Audio Overview)",
                   "description":  "Listen directly on this page to a plain-English audio overview examining why major UK data centre proposals are targeting rural areas like West Norfolk, how the 100 MW NSIP planning route works, and what the grid, farmland, water, and employment evidence shows.",
-                  "src":  "documents/The_UK_Data_Centre_Land_Grab%2017-12-26.m4a",
-                  "mimeType":  "audio/mp4",
-                  "fileSize":  "M4A Audio (1.4 MB)"
+                  "src":  "documents/The_UK_Data_Centre_Land_Grab%2017-12-26.wav",
+                  "mimeType":  "audio/wav",
+                  "fileSize":  "WAV Audio (5.3 MB)"
               },
     "infographic":  {
                         "title":  "UK Data Centre Expansion: Policy Claims vs. Rural Realities",
