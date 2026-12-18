@@ -1734,27 +1734,58 @@
           "</article>";
 
         var relatedResponseHtml = "";
-        if (pack.relatedResponse && pack.relatedResponse.url) {
-          relatedResponseHtml =
-            '<div class="callout briefing-official-docs no-print">' +
-            "<h3>" +
-            escapeHtml(
-              pack.relatedResponse.heading || "WASP Official Consultation Response"
-            ) +
-            "</h3>" +
-            (pack.relatedResponse.summary
-              ? "<p>" + escapeHtml(pack.relatedResponse.summary) + "</p>"
-              : "") +
-            '<div class="briefing-official-docs__actions">' +
-            '<a class="btn btn--primary btn--small" href="' +
-            escapeHtml(pack.relatedResponse.url) +
-            '">' +
-            escapeHtml(
-              pack.relatedResponse.label || "Read WASP's Official Submission"
-            ) +
-            " &rarr;</a>" +
-            "</div>" +
-            "</div>";
+        if (pack.relatedResponse) {
+          var respLinks = [];
+          if (
+            pack.relatedResponse.links &&
+            pack.relatedResponse.links.length > 0
+          ) {
+            respLinks = pack.relatedResponse.links;
+          } else if (pack.relatedResponse.url) {
+            respLinks = [
+              {
+                label:
+                  pack.relatedResponse.label || "Read WASP's Official Submission",
+                url: pack.relatedResponse.url,
+                primary: true
+              }
+            ];
+          }
+          if (respLinks.length > 0) {
+            var respBtnsHtml = respLinks
+              .map(function (lnk, lIdx) {
+                var btnClass =
+                  lnk.primary === true || (lnk.primary === undefined && lIdx === 0)
+                    ? "btn btn--primary btn--small"
+                    : "btn btn--secondary btn--small";
+                return (
+                  '<a class="' +
+                  btnClass +
+                  '" href="' +
+                  escapeHtml(lnk.url) +
+                  '">' +
+                  escapeHtml(lnk.label) +
+                  " &rarr;</a>"
+                );
+              })
+              .join("");
+
+            relatedResponseHtml =
+              '<div class="callout briefing-official-docs no-print">' +
+              "<h3>" +
+              escapeHtml(
+                pack.relatedResponse.heading ||
+                  "WASP Official Consultation Response"
+              ) +
+              "</h3>" +
+              (pack.relatedResponse.summary
+                ? "<p>" + escapeHtml(pack.relatedResponse.summary) + "</p>"
+                : "") +
+              '<div class="briefing-official-docs__actions">' +
+              respBtnsHtml +
+              "</div>" +
+              "</div>";
+          }
         }
 
         var officialDocsHtml = "";

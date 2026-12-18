@@ -374,6 +374,257 @@ window.WASP_DATA = {
   */
   submissions: [
 {
+    "id":  "wasp-hoc-committee-data-centres-evidence",
+    "title":  "WASP Written Evidence: House of Commons Committee on Draft NPS for Data Centres",
+    "projectName":  "Scrutiny of the Draft National Policy Statement for Data Centres (HC 867)",
+    "authorityProcess":  "House of Commons Select Committee — Draft National Policy Statement for Data Centres",
+    "submissionType":  "Parliamentary Committee Written Evidence",
+    "date":  "18 December 2026",
+    "submittedBy":  "Walpole Alliance for Sensible Planning (WASP)",
+    "submittedByBadge":  "Submitted by: WASP",
+    "readButtonLabel":  "Read Full Submission",
+    "hideButtonLabel":  "Hide Full Submission",
+    "documentHeader":  "HOUSE OF COMMONS — NATIONAL POLICY STATEMENT FOR DATA CENTRES COMMITTEE (HC 867)",
+    "documentSubheader":  "Written Evidence: Scrutiny of the Draft National Policy Statement for Data Centres — Integrating Oral Evidence (7 \u0026 14 December 2026), Regulatory Data, and Statutory Assessments",
+    "summary":  "Formal parliamentary written evidence submitted to the House of Commons National Policy Statement for Data Centres Committee (HC 867), integrating oral evidence from 7 and 14 December 2026 (Q1–Q194), Ofgem\u0027s 76 GW queue figures, Environment Agency water-data gaps, HRA/AoS defects, and seven recommended amendments (R1–R7) before designation.",
+    "sections":  [
+                     {
+                         "heading":  "Executive Summary",
+                         "blocks":  [
+                                        {
+                                            "type":  "bullets",
+                                            "items":  [
+                                                          "Spatial blindness and latency: The Draft NPS-DC grants a consent presumption across England outside the Green Belt (paras 48, 70, 349) without separating latency-sensitive cloud and AI inference (80–90% of AI energy) from latency-tolerant training, risking speculative, stranded rural campuses.",
+                                                          "Flawed 100 MW IT-load metric: Rated IT load omits cooling and auxiliary power (30%+ extra at PUE 1.3), ignores split-phase aggregation, and conflicts with Ofgem\u0027s 40 MW trigger and modular inference models (HC 867, Q15, Q38, Q176–Q177).",
+                                                          "Grid-queue, bill, and gas loopholes: Ofgem reported nearly 76 GW in the GB queue (mostly \"powered land developers\" post-2030) and conceded shallow transmission charging currently socialises wider reinforcement onto consumers (Q51, Q78). Designation must await the Behind-the-Meter (BtM) framework.",
+                                                          "Environmental and water-data deficits: The Environment Agency holds water data for only one-third of ~300 UK data centres and lacks peak-day visibility (Q107, Q137–Q140); AWS and Digital Infrastructure Ireland confirmed heat reuse fails without a nearby heat network (Q169–Q171); and BIST\u0027s HRA refused to exclude European/Ramsar sites.",
+                                                          "Statutory local benefits and AI safety: Permanent jobs average ~55 per site while the Covenant remains voluntary. The NPS must codify Local Benefit Plans, decommissioning bonds, and high-density AI/BESS safety controls."
+                                                      ]
+                                        }
+                                    ]
+                     },
+                     {
+                         "heading":  "Introduction and Standing",
+                         "blocks":  [
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "1. This submission examines the Draft National Policy Statement for Data Centres (Draft NPS-DC, October 2026), its Appraisal of Sustainability (AoS), and its Habitats Regulations Assessment (HRA), integrating the Committee\u0027s oral evidence of 7 and 14 December 2026 (HC 867, Q1–Q194). The national need for resilient digital infrastructure is recognised. This evidence identifies structural gaps requiring correction before designation to prevent uncoordinated rural industrialisation—illustrated in West Norfolk, where multiple Nationally Significant Infrastructure Projects (NSIPs) and a proposed 1 GW rural data centre converge on the Walpole 400 kV Grid Supply Point."
+                                        }
+                                    ]
+                     },
+                     {
+                         "heading":  "1. National Need, Spatial Strategy, and the NSIP Framework",
+                         "blocks":  [
+                                        {
+                                            "type":  "prompt",
+                                            "text":  "Addressing Inquiry Question 1 (1a: 100 MW threshold; 1b: technological flexibility)"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "2. Workload differentiation and the latency paradox: Paragraph 48 applies the Draft NPS-DC nationwide without site allocation, creating a presumption of consent outside the Green Belt (paras 70, 106, 349). The AoS (s. 5.3.11) explicitly concedes the policy is site-agnostic and omits user proximity. Technical and market evidence confirms why treating all large data centres uniformly distorts siting:"
+                                        },
+                                        {
+                                            "type":  "bullets",
+                                            "items":  [
+                                                          "Mission-critical public cloud: EY-Parthenon (Hyperscale v Hyperlocal, Feb 2026, pp. 6, 17, s. 3D) confirms public cloud runs solely in \"hyperscale infill sites\" within established regions requiring Availability Zones (AZs) 10–60 km apart, within 100 km of users, and parent-child links under 10 km. Microsoft Azure (pp. 1–2) confirms equivalent 100 km AZ boundaries; National Grid DSO (Data Centre Impact Study, Nov 2025) reports 95% of London demand requires AZ interconnectivity.",
+                                                          "AI inference versus training: National Grid DSO and Savills (UK Data Centres: Building Capacity, 2026, pp. 4, 12) show AI inference accounts for 80–90% of AI energy, requires low-latency urban/regional proximity, and deploys in modular 5–20 MW tranches. Frontier training accounts for only 10–20%, is cyclical, and is latency-tolerant.",
+                                                          "Stranded-asset risk: Savills warns the UK risks overbuilding speculative training campuses \"on paper\" while actual demand is modular inference. EY-Parthenon (p. 46) warns remote AI training sites carry high financial risk because they cannot be repurposed for public cloud if AI demand softens."
+                                                      ]
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "3. Urban grid saturation versus AI Growth Zones: Rural gigawatt proposals stem from urban grid exhaustion, not user demand. London holds 1,637 MW (91%) of the UK\u0027s 1,803 MW live capacity (Savills). Data centres absorbed West London\u0027s spare grid headroom for the decade, delaying housing connections until 2035 (GLA West London Update, Nov 2022; CBP 10315, s. 4.4). With urban waits reaching 2038, developers target rural 400 kV substations. Yet Government separately designates five AI Growth Zones (AIGZs) with grid acceleration and £14–£24/MWh discounts (Draft NPS-DC, para. 58; DSIT Delivering AI Growth Zones, pp. 6–9). Leaving NSIPs open nationwide without a mandatory brownfield- and AIGZ-first sequential test undermines Government spatial strategy."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "4. Defects in the 100 MW IT-load threshold (Q1a): The indicative 100 MW rated IT-load threshold (paras 24–28) exhibits three defects confirmed in oral evidence. First, IT load omits cooling and auxiliary power: at PUE 1.3 (para. 148), a 100 MW IT site draws at least 130 MW (and a 1 GW site carries over 300 MW of unreported parasitic demand). Matthew Evans (techUK, Q15) noted ambiguity between IT load and grid connection, plus undefined sub-100 MW discretion (paras 25–26). Secondly, Mark Lee (CEO, Deep Green, Q176–Q177) challenged using raw power to define national significance: \"just being large does not make something nationally significant. It is much more about what the actual use case of the data centre is.\" Thirdly, Blake Stephenson MP (Q38) warned splitting projects across NSIP and TCPA routes obscures cumulative impacts (illustrated by three Hertsmere proposals totalling 50 hectares against a 10-hectare local need; Hansard, 2 Dec 2026). The threshold should become a statutory dual metric—100 MW total electrical input (plus IT load), aggregated across linked or shared-substation phases—with 500 MW+ AI training NSIPs directed to AIGZs."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "5. Technological flexibility (Q1b): Mark Lee observed five years is \"a really, really long time in tech\" and backed flexible reviews enabling stricter targets (Q189–Q191). Urban liquid-cooled sites already beat the NPS baseline: Deep Green\u0027s consented 5.6 MW central Bradford site targets a PUE below 1.1 in a Clean Air Zone (Q187–Q188). The NPS should mandate three-to-five-year reviews tightening PUE and water benchmarks."
+                                        }
+                                    ]
+                     },
+                     {
+                         "heading":  "2. Energy System Security, Resilience, and Affordability",
+                         "blocks":  [
+                                        {
+                                            "type":  "prompt",
+                                            "text":  "Addressing Inquiry Question 2 (2a: demand/costs; 2b: resource competition; 2c: cumulative grid impacts)"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "6. Speculative queues and grid-readiness gates (Q2a): On 7 December, Akshay Kaul (Ofgem) updated July 2026 Curate figures (73 GW across 315 projects, including 9 GW switched from batteries), reporting just under 76 GW in the GB queue (58 GW transmission, 17.5 GW distribution) against 45 GW peak demand, with just over 8 GW scheduled by 2030 (Q51). Mr Kaul stated \"most of the queue beyond 2030 is essentially powered land developers\" (Q51); Prof. Aoife Foley corroborated speculative queueing on 14 December, citing the Bank of England asking: \"Do you have a tenant for your data centre?\" Yet paragraph 190 permits DCO applications without a secured grid connection, assessing only \"likelihood\". Steve Smith (National Grid, Q64) confirmed \"the gold standard will be to say, \u0027I have a connection offer from a network operator.\u0027\" Paragraph 190 must mandate a Gate 2 offer and offtaker proof aligned with Ofgem\u0027s Curate fees (£300,000–£700,000/MW; decision due Q1 2027; Q52–Q54)."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "7. Consumer bill exposure and shallow charging (Q2a): UK industrial power costs are four times US levels; even with AIGZ discounts, a 500 MW UK site faces a £780–£800 million annual bill versus £219 million in the United States and £215 million in the Nordics (CBP 10315, s. 4.3). While National Grid suggested connecting 10 GW \"in the right places in the right way\" with flexibility could cut bills (Steve Smith, Q47–Q49), Akshay Kaul (Ofgem, Q78) conceded: \"I do not think we can presume that no changes are required to the charging regime to give effect to the covenant... At the moment, the connection boundary, at the transmission level in particular, is quite shallow. They pay the costs that are involved in directly connecting them to the grid, but any of the wider reinforcement tends to be socialised across all consumers.\" Paragraph 193 merely asks Ministers to \"have regard to\" bill impacts; full user-pays reinforcement reform is essential before consenting major loads (para. 185)."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "8. Locational alignment and cumulative network planning (Q2b–c): Energy witnesses agreed the NPS lacks spatial discipline. Claire Dykta (NESO) noted \"some data centres need latency, but not all\" and urged alignment across connections, strategic plans, and planning to give communities certainty (Q55, Q84). Akshay Kaul (Q86) stated: \"I think the NPS could give a stronger encouragement to projects to locate closer to areas of surplus clean power,\" while Steve Smith (Q87) confirmed growing operator flexibility. Ireland\u0027s experience—detailed by Maurice Mortell (Digital Infrastructure Ireland, Q162–Q163), where metro grid exhaustion caused a four-year de facto moratorium followed by the LEAP strategy directing capacity to green energy parks—shows the cost of reactive siting."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "9. Unpublished BtM gas rules and intermittent co-location (Q2a–b): Paragraphs 157–162 permit \"exceptionally strategic\" sites to deploy temporary Behind-the-Meter (BtM) power under an unpublished framework leaving \"temporary\" and \"exceptionally strategic\" undefined. Niamh Gallagher (AWS, Q193) acknowledged interim gas may be needed and \"we cannot guarantee clean power 24/7 at present,\" Mr Kaul flagged bridging gas as a core carbon risk (Q90), and Prof. Foley urged metering to prevent renewable gaming (Q146). Meanwhile, paragraph 191 rewards renewable co-location despite AoS s. 5.3.12.2 warning intermittent solar/wind cannot serve as a sole 24/7 source; Longmarsh\u0027s solar array would supply only ~20% of demand (Hansard, 2 Dec 2026). Paragraph 191 must require 8,760-hour matched modelling, and the BtM framework must be published before designation."
+                                        }
+                                    ]
+                     },
+                     {
+                         "heading":  "3. Environmental Safeguards: Heat, Biodiversity, Water, Land, and Cumulative Impacts",
+                         "blocks":  [
+                                        {
+                                            "type":  "prompt",
+                                            "text":  "Addressing Inquiry Question 3 (sub-questions 3a–3e)"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "10. Waste heat reuse requires urban/industrial proximity (Q3a): Paragraph 155 excuses waste-heat reuse where applicants declare it \"not feasible\". On 14 December, Niamh Gallagher (AWS, Q169–Q170) admitted that beyond an on-site heat exchanger, \"there needs to be an obvious offtaker and a district heating network on to which they can go.\" Maurice Mortell (Q171) confirmed heat co-location must be planned at initial siting, not retrofitted onto isolated 100–200 MW campuses. Conversely, Mark Lee (Deep Green, Q166, Q187–Q188) demonstrated working urban heat reuse in Manchester and Bradford. Absent heat offtake from remote rural siting should carry negative weight."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "11. Biodiversity and BIST\u0027s refusal to exclude European/Ramsar sites (Q3b): The HRA (Executive Summary) confirms Likely Significant Effects on European (SAC/SPA) and Ramsar sites cannot be excluded, and AoS s. 7.2.3 records an \"uncertain cumulative effect\" on biodiversity. Critically, in the HRA Mitigation Table (re paras 214–224), SLR Consulting recommended prohibiting data centres inside listed or proposed European or Ramsar sites, yet BIST replied: \"Agreed (minus the point on sites located within listed or proposed European or Ramsar sites).\" Because data centres are footloose—and HRA s. 3.2.2 admits \"our understanding of the potential environmental impacts is still emerging\"—refusing spatial exclusion breaches the precautionary principle."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "12. Water stress, missing peak-day data, and mandatory metering (Q3c): Against a projected 5 billion litre/day UK water deficit by 2050–2055 (AoS) and 14 million litre/day hot-day demand (CBP 10315, s. 5), Richard Thompson (Environment Agency) testified on 14 December that: 39 million people are under hosepipe bans after three droughts in five years (Q95, Q141); the EA has only \"a couple of individuals\" covering data centres (Q110); 2025–2030 Water Resources Management Plans omitted systematic growth (Q116–Q118); and the EA holds water data for roughly one-third of ~300 UK data centres (Q137–Q138). He confirmed annual and peak-day reporting is \"one of our biggest challenges\" and backed mandatory publication (Q107, Q139–Q140). Prof. Foley noted the NPS lacks any quantitative water metric—citing Spain\u0027s 0.2 litres/kWh limit—and urged mandatory metering (Q143). By contrast, Deep Green\u0027s closed-loop Bradford site uses under 100,000 litres/year (less than a three-bedroom house; Q187–Q188). Paragraphs 136 and 419–421 must mandate metering, peak-day reporting, a water-intensity cap, and a ban on open-loop evaporative cooling in Areas of Serious Water Stress."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "13. BMV farmland, Green Belt consistency, and AoS gaps (Q3d): Despite paragraph 349 excluding the Green Belt from the consent presumption, Ministers overturned Green Belt refusals in 2025 for 96 MW (Hertfordshire) and 90 MW (Buckinghamshire) schemes (National Grid DSO, p. 10). Best and Most Versatile (BMV) farmland (Grades 1–3a) carries no consent exception despite England\u0027s farmland shrinking by up to 30% by 2050 (AoS). BIST omitted AoS s. 5.3.8.4\u0027s recommendations to replace \"should\" with \"shall\" on BMV protection and assess wider farm viability (paras 359, 376), while AoS s. 6.5.1 fails under the SEA Regulations 2004 to appraise brownfield- and AIGZ-restricted alternatives."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "14. Cumulative rural saturation, noise, and backup generators (Q3e): Prof. Foley advised rural impacts (birds, run-off, effluent, noise) require regional assessment, warning weak guidance has \"backfired badly in the US\" (Q94, Q153). Split NSIP/TCPA consenting masks cumulative overload at rural hubs such as Walpole GSP (400 kV lines, converter stations, solar, BESS, and a 1 GW data centre). Paragraph 388 wrongly prioritises consent over continuous 24/7 noise in quiet rural areas, while paragraphs 200–204 defer standby diesel/HVO generator NOx and particulate emissions (over 1 GW of backup engines on a 1 GW campus; AoS s. 5.3.7) to post-consent permitting."
+                                        }
+                                    ]
+                     },
+                     {
+                         "heading":  "4. Host Communities, Local Benefits, Jobs, and Consultation",
+                         "blocks":  [
+                                        {
+                                            "type":  "prompt",
+                                            "text":  "Addressing Inquiry Question 4 (sub-questions 4a–4d)"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "15. Spatial equity, modest permanent jobs, and decommissioning (Q4a, Q4c): Rural parishes bear permanent visual intrusion, HGV traffic, continuous hum, and farmland loss while digital value accrues elsewhere (Hansard, 2 Dec 2026). Permanent jobs average ~55 per site (CBP 10315, s. 1.4; Hansard), business rates bypass host parishes under HM Treasury pooling, and paragraph 395 concedes concurrent schemes cause construction labour shortages. Omitting time-limited consents and ring-fenced decommissioning security bonds also risks permanent rural industrialisation after 40–60 year solar leases expire or hardware becomes obsolete."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "16. Statutory Local Benefit Plans (Q4b): The Data Centre Covenant (para. 59) is voluntary unless developers seek grid acceleration. Sam Robinson (Social Market Foundation, Q37) stressed Local Benefit Plans must be \"enforceable and... have teeth,\" while Sunny Hundal (Q106) warned discounting data centre electricity without cutting household bills \"would generate a backlash.\" All five Covenant tests—including index-linked, parish-ring-fenced Section 106 Local Benefit Plans—must become binding DCO Requirements."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "17. Consultation completeness (Q4d): Consulting on the Draft NPS-DC while the BtM framework (para. 159) remains unpublished and Ofgem\u0027s Curate decision is pending (Q1 2027; Q53) denies Parliament sight of decisive rules. Designation should be paused until both instruments are integrated."
+                                        }
+                                    ]
+                     },
+                     {
+                         "heading":  "5. Growth, National Resilience, and Technical Security",
+                         "blocks":  [
+                                        {
+                                            "type":  "prompt",
+                                            "text":  "Addressing Inquiry Question 5 (sub-questions 5a–5b)"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "18. Omitted AI electrical, fire, BESS, and cyber-physical hazards (Q5a–b): Section 6 omits engineering hazards of high-density AI infrastructure documented by UL Solutions (Emerging Risks in AI Datacentres, pp. 1–2). AI racks at 50–120 kW (National Grid DSO) introduce: thermal-electrical feedback loops and harmonic instability; 800 V DC arc-flash fault propagation; dielectric-fluid degradation and impaired aspirating smoke detection; cascading BESS thermal runaway, toxic fire plumes, and firewater contamination (requiring UL 9540 / UL 9540A compliance, NFCC guidance, and sealed firewater retention); and DCIM cyber-physical vulnerabilities. Section 6 must embed these criteria with mandatory HSE, UKHSA, and Fire and Rescue Service consultation."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "19. Flood Zone 3 resilience and Rochdale Envelope discipline (Q5a–b): Two drafting loopholes weaken resilience. First, paragraphs 309–315 allow Flood Zone 3 consent over Environment Agency or Lead Local Flood Authority objections; CNI compute halls, 400 kV substations, and BESS must be excluded from the consent presumption in Flood Zones 2–3 unless a regional Sequential Test (ignoring flood defences) proves zero Flood Zone 1 alternatives exist. Secondly, paragraph 120 must prohibit \"binary optionality\" Rochdale Envelope applications (proposing a 1 GW data centre while reserving the option to substitute solar PV if no tenant materialises)."
+                                        }
+                                    ]
+                     },
+                     {
+                         "heading":  "6. Summary of Recommended Amendments",
+                         "blocks":  [
+                                        {
+                                            "type":  "table",
+                                            "headers":  [
+                                                            "Ref",
+                                                            "Recommendation",
+                                                            "Clauses",
+                                                            "Action Required Before Designation"
+                                                        ],
+                                            "rows":  [
+                                                         [
+                                                             "R1",
+                                                             "4-Tier Spatial Hierarchy",
+                                                             "Paras 48, 107",
+                                                             "Prioritise (1) urban AZ infill/brownfield, (2) AIGZs/clusters with heat networks, (3) other brownfield, (4) rural/BMV last resort; mandate workload disclosure."
+                                                         ],
+                                                         [
+                                                             "R2",
+                                                             "Dual Statutory Threshold",
+                                                             "Paras 24–28, 108",
+                                                             "Set statutory 100 MW total electrical input (plus IT load), aggregated across linked/shared-substation phases; direct 500 MW+ AI training to AIGZs."
+                                                         ],
+                                                         [
+                                                             "R3",
+                                                             "Grid, BtM \u0026 Charging",
+                                                             "Paras 159–162, 189–193",
+                                                             "Pause designation pending BtM framework and Ofgem Curate; require Gate 2 offers, 8,760-hour renewable matching, and user-pays reinforcement."
+                                                         ],
+                                                         [
+                                                             "R4",
+                                                             "Water \u0026 Heat Reuse",
+                                                             "Paras 136, 155, 417–426",
+                                                             "Mandate metered annual/peak-day EA reporting, WUE cap (e.g., 0.2 L/kWh), ban evaporative cooling in water-stressed areas; penalise absent heat offtake."
+                                                         ],
+                                                         [
+                                                             "R5",
+                                                             "Habitats, BMV, Flood \u0026 Noise",
+                                                             "Paras 214–224, 309–315, 359, 376, 388",
+                                                             "Exclude European/Ramsar sites; adopt AoS BMV \u0027shall\u0027 wording and farm viability tests; exclude Flood Zones 2–3 CNI; remove para. 388 override."
+                                                         ],
+                                                         [
+                                                             "R6",
+                                                             "Statutory Covenant \u0026 Bonds",
+                                                             "Paras 59, 396–399",
+                                                             "Codify all five Covenant tests—including parish-ring-fenced S106 Local Benefit Plans—and greenfield decommissioning bonds as DCO Requirements."
+                                                         ],
+                                                         [
+                                                             "R7",
+                                                             "AI/BESS Safety \u0026 Rochdale",
+                                                             "Para. 120 \u0026 Section 6",
+                                                             "Embed AI/BESS safety (UL 9540A, HSE, UKHSA, FRS) and prohibit binary data-centre-or-solar Rochdale applications."
+                                                         ]
+                                                     ]
+                                        }
+                                    ]
+                     },
+                     {
+                         "heading":  "Principal Cited Sources",
+                         "blocks":  [
+                                        {
+                                            "type":  "ordered",
+                                            "items":  [
+                                                          "BIST, Draft NPS for Data Centres (Oct 2026); SLR Consulting, AoS (Rev. 7) \u0026 HRA (Rev. 6, 27 Oct 2026).",
+                                                          "House of Commons NPS for Data Centres Committee (HC 867), Oral Evidence: 7 Dec 2026 (Q1–Q91) and 14 Dec 2026 (Q92–Q194).",
+                                                          "HoC Library CBP 10315 (23 Nov 2026); Hansard Data Centres in Rural Areas (2 Dec 2026); DSIT AI Growth Zones; Data Centre Covenant (Oct 2026).",
+                                                          "Ofgem Curate (Jul 2026); National Grid DSO (Nov 2025); GLA (Nov 2022); Savills (2026); EY-Parthenon (Feb 2026); Microsoft Azure; UL Solutions."
+                                                      ]
+                                        }
+                                    ]
+                     }
+                 ],
+    "closing":  {
+                    "signOff":  [
+                                    "Yours faithfully,",
+                                    "Dr Steven Jones",
+                                    "Walpole, West Norfolk"
+                                ]
+                },
+    "declaration":  {
+                        "heading":  "Declaration on the Use of Generative AI Tools",
+                        "paragraphs":  [
+                                           "In accordance with the Committee\u0027s submission instructions, I declare that generative AI tools (Google Gemini and Gemini Notebook) were used to assist in synthesising, cross-referencing, structuring, and drafting a substantial proportion of this written evidence from a curated library of primary government, parliamentary, regulatory, and market sources. All scope selection, analytical judgements, and policy recommendations are my own; all cited quotations, paragraph references, oral evidence question numbers, and statistics have been verified against the primary sources, and I accept full responsibility for the accuracy and content of this submission."
+                                       ]
+                    }
+},
+{
     "id":  "wasp-draft-nps-data-centres-response",
     "title":  "WASP Response: Draft National Policy Statement for Data Centres Consultation",
     "projectName":  "Draft National Policy Statement for Data Centres (October 2026)",
@@ -1104,10 +1355,20 @@ window.WASP_DATA = {
     "relatedConsultationUrl":  "https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres",
     "relatedConsultationLabel":  "Draft NPS for Data Centres Consultation (closes 8 January 2027)",
     "relatedResponse":  {
-                              "heading":  "WASP Official Consultation Response (18 December 2026)",
-                              "summary":  "Read our full evidence-based response to the Department for Business, Innovation, Science and Trade addressing Questions 1–14 of the Draft National Policy Statement for Data Centres, its Appraisal of Sustainability (AoS), and Habitats Regulations Assessment (HRA).",
-                              "label":  "Read WASP's Official Consultation Response",
-                              "url":  "submissions.html#wasp-draft-nps-data-centres-response"
+                              "heading":  "WASP Official Submissions on Data Centres (18 December 2026)",
+                              "summary":  "Read our formal evidence-based submissions on the Draft National Policy Statement for Data Centres — both our written evidence to the House of Commons Select Committee (HC 867) and our consultation response to the Department for Business, Innovation, Science and Trade (BIST).",
+                              "links":  [
+                                            {
+                                                "label":  "Read House of Commons Committee Written Evidence",
+                                                "url":  "submissions.html#wasp-hoc-committee-data-centres-evidence",
+                                                "primary":  true
+                                            },
+                                            {
+                                                "label":  "Read Draft NPS Consultation Response",
+                                                "url":  "submissions.html#wasp-draft-nps-data-centres-response",
+                                                "primary":  false
+                                            }
+                                        ]
                           },
     "officialDocuments":  {
                               "heading":  "Local Case Reference: Longmarsh Section 35 (S35) Direction (2 December 2026)",
