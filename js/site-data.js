@@ -102,7 +102,7 @@ window.WASP_DATA = {
         "Cumulative construction traffic, noise, and visual impact alongside Grimsby to Walpole",
         "Surface water run-off and Fenland drainage network impacts"
       ],
-      officialUrl: "https://planninginspectorate.gov.uk",
+      officialUrl: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0210003/register/register-have-your-say",
       officialLinkLabel: "Planning Inspectorate (Have your say)",
       relatedLinks: [
         {
