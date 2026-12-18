@@ -999,6 +999,110 @@
       return;
     }
 
+    function formatSubmissionListItem(text) {
+      var str = String(text || "");
+      var colonIdx = str.indexOf(":");
+      if (colonIdx > 0 && colonIdx <= 75) {
+        var prefix = str.slice(0, colonIdx);
+        if (prefix.indexOf("http") === -1 && prefix.indexOf(".") === -1) {
+          return (
+            "<strong>" +
+            escapeHtml(prefix) +
+            ":</strong>" +
+            escapeHtml(str.slice(colonIdx + 1))
+          );
+        }
+      }
+      return escapeHtml(str);
+    }
+
+    function renderSubmissionBlocksHtml(blocks) {
+      return (blocks || [])
+        .map(function (block) {
+          if (block.type === "prompt") {
+            return (
+              '<p class="submission-prompt">' +
+              escapeHtml(block.text) +
+              "</p>"
+            );
+          }
+          if (block.type === "subheading") {
+            return (
+              '<h4 class="briefing-subheading">' +
+              escapeHtml(block.text) +
+              "</h4>"
+            );
+          }
+          if (block.type === "paragraph") {
+            return "<p>" + escapeHtml(block.text) + "</p>";
+          }
+          if (block.type === "bullets") {
+            var items = (block.items || [])
+              .map(function (item) {
+                return "<li>" + formatSubmissionListItem(item) + "</li>";
+              })
+              .join("");
+            return '<ul class="briefing-list">' + items + "</ul>";
+          }
+          if (block.type === "ordered") {
+            var oItems = (block.items || [])
+              .map(function (item) {
+                return "<li>" + escapeHtml(item) + "</li>";
+              })
+              .join("");
+            return '<ol class="briefing-list">' + oItems + "</ol>";
+          }
+          if (block.type === "callout") {
+            var cParas = (block.paragraphs || [])
+              .map(function (p) {
+                return "<p>" + escapeHtml(p) + "</p>";
+              })
+              .join("");
+            return (
+              '<div class="submission-callout">' +
+              (block.heading
+                ? "<h4>" + escapeHtml(block.heading) + "</h4>"
+                : "") +
+              cParas +
+              "</div>"
+            );
+          }
+          if (block.type === "table") {
+            var headCells = (block.headers || [])
+              .map(function (h) {
+                return '<th scope="col">' + escapeHtml(h) + "</th>";
+              })
+              .join("");
+            var bodyRows = (block.rows || [])
+              .map(function (row) {
+                var cells = (row || [])
+                  .map(function (c, cIdx) {
+                    if (cIdx === 0) {
+                      return "<td><strong>" + escapeHtml(c) + "</strong></td>";
+                    }
+                    return "<td>" + escapeHtml(c) + "</td>";
+                  })
+                  .join("");
+                return "<tr>" + cells + "</tr>";
+              })
+              .join("");
+            return (
+              '<div class="table-wrap briefing-table-wrap">' +
+              '<table class="data-table briefing-table">' +
+              "<thead><tr>" +
+              headCells +
+              "</tr></thead>" +
+              "<tbody>" +
+              bodyRows +
+              "</tbody>" +
+              "</table></div>"
+            );
+          }
+          return "";
+        })
+        .join("");
+    }
+
     function renderSubmissionSectionsHtml(sub) {
       var introHtml = "";
       if (sub.introParagraphs && sub.introParagraphs.length > 0) {
@@ -1014,17 +1118,22 @@
 
       var sectionsHtml = (sub.sections || [])
         .map(function (sec) {
-          var parasHtml = (sec.paragraphs || [])
-            .map(function (para) {
-              return "<p>" + escapeHtml(para) + "</p>";
-            })
-            .join("");
+          var innerHtml = "";
+          if (sec.blocks && sec.blocks.length > 0) {
+            innerHtml = renderSubmissionBlocksHtml(sec.blocks);
+          } else {
+            innerHtml = (sec.paragraphs || [])
+              .map(function (para) {
+                return "<p>" + escapeHtml(para) + "</p>";
+              })
+              .join("");
+          }
           return (
             '<div class="submission-section">' +
             "<h3>" +
             escapeHtml(sec.heading) +
             "</h3>" +
-            parasHtml +
+            innerHtml +
             "</div>"
           );
         })
@@ -1074,14 +1183,28 @@
 
     function populatePrintDocument(sub) {
       if (!printDocEl) return;
+      var headerRefPart = sub.projectReference
+        ? " &middot; Ref: " + escapeHtml(sub.projectReference)
+        : "";
+      var metaRefRow = sub.authorityProcess
+        ? "<br><strong>Authority / Process:</strong> " +
+          escapeHtml(sub.authorityProcess)
+        : "";
+      var metaProjectRow = sub.projectReference
+        ? "<br><strong>Project:</strong> " +
+          escapeHtml(sub.projectName || sub.title) +
+          " (" +
+          escapeHtml(sub.projectReference) +
+          ")"
+        : "";
+
       printDocEl.innerHTML =
         '<div class="print-document__header">' +
         "<strong>" +
         escapeHtml(sub.submittedBy || data.campaign.name) +
         "</strong> &middot; " +
         escapeHtml(sub.submissionType || "Official Submission") +
-        " &middot; Ref: " +
-        escapeHtml(sub.projectReference || "N/A") +
+        headerRefPart +
         " &middot; " +
         escapeHtml(sub.date || "") +
         "</div>" +
@@ -1091,11 +1214,9 @@
         "</h1>" +
         '<p class="print-submission-meta"><strong>Submitted by:</strong> ' +
         escapeHtml(sub.submittedBy || data.campaign.name) +
-        "<br><strong>Project:</strong> " +
-        escapeHtml(sub.projectName || sub.title) +
-        " (" +
-        escapeHtml(sub.projectReference || "N/A") +
-        ")<br><strong>Submission Type:</strong> " +
+        metaRefRow +
+        metaProjectRow +
+        "<br><strong>Submission Type:</strong> " +
         escapeHtml(sub.submissionType || "") +
         "<br><strong>Date:</strong> " +
         escapeHtml(sub.date || "") +
@@ -1116,6 +1237,32 @@
           "Submitted by: " + (sub.submittedBy || data.campaign.name);
         var cardModifier =
           sub.badgeVariant === "amber" ? " submission-card--parish" : "";
+        var hasRichBlocks = (sub.sections || []).some(function (s) {
+          return s.blocks && s.blocks.length > 0;
+        });
+        var bodyClass = hasRichBlocks
+          ? "submission-body briefing-body is-hidden"
+          : "submission-body is-hidden";
+
+        var refBadgeHtml = sub.projectReference
+          ? '<span class="badge badge--neutral">Ref: ' +
+            escapeHtml(sub.projectReference) +
+            "</span>"
+          : "";
+
+        var authorityOrRefMetaHtml = "";
+        if (sub.authorityProcess) {
+          authorityOrRefMetaHtml +=
+            "<div><dt>Authority / Process</dt><dd>" +
+            escapeHtml(sub.authorityProcess) +
+            "</dd></div>";
+        }
+        if (sub.projectReference) {
+          authorityOrRefMetaHtml +=
+            "<div><dt>Project Reference</dt><dd>" +
+            escapeHtml(sub.projectReference) +
+            "</dd></div>";
+        }
 
         var portalLinkHtml = isSafeExternalUrl(sub.officialUrl)
           ? '<div><dt>Official Portal</dt><dd><a href="' +
@@ -1147,6 +1294,21 @@
           ? "<p><strong>" + escapeHtml(sub.documentSubheader) + "</strong></p>"
           : "";
 
+        var docHeaderMetaLine =
+          "<p><strong>Submitted by:</strong> " +
+          escapeHtml(sub.submittedBy || data.campaign.name) +
+          (sub.projectReference
+            ? " &middot; <strong>Project:</strong> " +
+              escapeHtml(sub.projectName || sub.title) +
+              " (" +
+              escapeHtml(sub.projectReference) +
+              ")"
+            : sub.authorityProcess
+              ? " &middot; <strong>Authority / Process:</strong> " +
+                escapeHtml(sub.authorityProcess)
+              : "") +
+          "</p>";
+
         return (
           '<article class="card submission-card' +
           cardModifier +
@@ -1162,9 +1324,7 @@
           '<span class="badge badge--neutral">' +
           escapeHtml(sub.submissionType || "Official Submission") +
           "</span>" +
-          '<span class="badge badge--neutral">Ref: ' +
-          escapeHtml(sub.projectReference || "N/A") +
-          "</span>" +
+          refBadgeHtml +
           '<span class="small-text text-muted">' +
           escapeHtml(sub.date || "") +
           "</span>" +
@@ -1176,9 +1336,7 @@
           "<div><dt>Submitted By</dt><dd><strong>" +
           escapeHtml(sub.submittedBy || data.campaign.name) +
           "</strong></dd></div>" +
-          "<div><dt>Project Reference</dt><dd>" +
-          escapeHtml(sub.projectReference || "N/A") +
-          "</dd></div>" +
+          authorityOrRefMetaHtml +
           "<div><dt>Submission Type</dt><dd>" +
           escapeHtml(sub.submissionType || "") +
           "</dd></div>" +
@@ -1205,7 +1363,9 @@
           idx +
           '">Print / Save as PDF</button>' +
           "</div>" +
-          '<div class="submission-body is-hidden" id="' +
+          '<div class="' +
+          bodyClass +
+          '" id="' +
           bodyId +
           '">' +
           '<div class="submission-document-header">' +
@@ -1218,13 +1378,7 @@
           ) +
           "</strong></p>" +
           docSubheaderHtml +
-          "<p><strong>Submitted by:</strong> " +
-          escapeHtml(sub.submittedBy || data.campaign.name) +
-          " &middot; <strong>Project:</strong> " +
-          escapeHtml(sub.projectName || sub.title) +
-          " (" +
-          escapeHtml(sub.projectReference || "N/A") +
-          ")</p>" +
+          docHeaderMetaLine +
           "</div>" +
           renderSubmissionSectionsHtml(sub) +
           '<div class="submission-body__footer no-print">' +
@@ -1579,6 +1733,30 @@
           "</div>" +
           "</article>";
 
+        var relatedResponseHtml = "";
+        if (pack.relatedResponse && pack.relatedResponse.url) {
+          relatedResponseHtml =
+            '<div class="callout briefing-official-docs no-print">' +
+            "<h3>" +
+            escapeHtml(
+              pack.relatedResponse.heading || "WASP Official Consultation Response"
+            ) +
+            "</h3>" +
+            (pack.relatedResponse.summary
+              ? "<p>" + escapeHtml(pack.relatedResponse.summary) + "</p>"
+              : "") +
+            '<div class="briefing-official-docs__actions">' +
+            '<a class="btn btn--primary btn--small" href="' +
+            escapeHtml(pack.relatedResponse.url) +
+            '">' +
+            escapeHtml(
+              pack.relatedResponse.label || "Read WASP's Official Submission"
+            ) +
+            " &rarr;</a>" +
+            "</div>" +
+            "</div>";
+        }
+
         var officialDocsHtml = "";
         if (
           pack.officialDocuments &&
@@ -1616,6 +1794,7 @@
           audioHtml +
           infographicHtml +
           noteHtml +
+          relatedResponseHtml +
           officialDocsHtml +
           "</div>"
         );
