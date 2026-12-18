@@ -115,14 +115,18 @@ window.WASP_DATA = {
     {
       id: "longmarsh-green-energy",
       name: "Longmarsh Green Energy Project",
-      developer: "[VERIFY DEVELOPER NAME]",
+      developer: "Evolution Power Limited Norfolk",
       regime: "NSIP / DCO (Planning Act 2008)",
       status: "Pre-Application",
-      statusDisplay: "Pre-Application (Early Stage)",
-      stage: "Early Pre-Application / EIA Scoping [VERIFY CURRENT STAGE]",
+      statusDisplay: "Pre-Application (S35 Direction Granted)",
+      stage: "Pre-Application / EIA Scoping — Data centre S35 DCO Direction granted 2 December 2026",
       nextDeadline: "[VERIFY DATE]",
       deadlineUrgency: "amber",
       pinsReference: "EN0110048",
+      statusUpdate: {
+        heading: "2 December 2026 Update — Section 35 (S35) Direction",
+        text: "On 2 December 2026, the Secretary of State for Housing, Communities and Local Government accepted the developer's application to have the proposed 1GW data centre element of the Longmarsh project considered under the Development Consent Order (DCO / NSIP) process, issuing an official decision letter and accompanying Section 35(1) Direction."
+      },
       impacts: [
         "Additional NSIP adding to cumulative infrastructure convergence around Walpole",
         "Potential loss of Grade 1 / Grade 2 productive Fenland farmland [VERIFY]",
@@ -132,6 +136,16 @@ window.WASP_DATA = {
       officialUrl: "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110048",
       officialLinkLabel: "PINS Project Page (EN0110048)",
       relatedLinks: [
+        {
+          url: "documents/DCO%20Decision%20Letter%20S35%2002-12-26.pdf",
+          label: "Official S35 Acceptance / Decision Letter (2 Dec 2026, PDF)",
+          newTab: true
+        },
+        {
+          url: "documents/Longmarsh%20S35%20Direction%20-%20Datacentre%20Only.pdf",
+          label: "Section 35(1) Direction — Data Centre Campus (2 Dec 2026, PDF)",
+          newTab: true
+        },
         {
           url: "evidence.html#data-centres-briefing",
           label: "Explore our Data Centres Audio Overview, Infographic & Briefing Note"
@@ -190,6 +204,14 @@ window.WASP_DATA = {
      Add your newest update at the TOP of this list so it appears first.
   */
   updates: [
+    {
+      date: "2 December 2026",
+      category: "Longmarsh Update",
+      title: "Longmarsh data centre granted Section 35 (S35) DCO Direction",
+      summary: "On 2 December 2026, the Secretary of State accepted Evolution Power Limited Norfolk's application for the proposed 1GW data centre element of the Longmarsh project to be considered under the national Development Consent Order (DCO / NSIP) process via an official decision letter and Section 35(1) Direction.",
+      linkUrl: "projects.html",
+      linkText: "Read the S35 documents on Projects Tracker"
+    },
     {
       date: "[VERIFY DATE]",
       category: "Tracker Update",
@@ -568,6 +590,20 @@ window.WASP_DATA = {
     "sourcesSummary":  "15 verified policy, parliamentary, regulatory \u0026 market sources",
     "relatedConsultationUrl":  "https://www.gov.uk/government/consultations/draft-national-policy-statement-for-data-centres",
     "relatedConsultationLabel":  "Draft NPS for Data Centres Consultation (closes 8 January 2027)",
+    "officialDocuments":  {
+                              "heading":  "Local Case Reference: Longmarsh Section 35 (S35) Direction (2 December 2026)",
+                              "summary":  "On 2 December 2026, the Secretary of State accepted Evolution Power Limited Norfolk's application for the proposed 1GW Longmarsh data centre campus (EN0110048) to enter the national Development Consent Order (DCO / NSIP) process.",
+                              "links":  [
+                                            {
+                                                "label":  "MHCLG S35 Decision Letter (2 Dec 2026, PDF · 182 KB)",
+                                                "url":  "documents/DCO%20Decision%20Letter%20S35%2002-12-26.pdf"
+                                            },
+                                            {
+                                                "label":  "Section 35(1) Direction — Data Centre Only (2 Dec 2026, PDF · 263 KB)",
+                                                "url":  "documents/Longmarsh%20S35%20Direction%20-%20Datacentre%20Only.pdf"
+                                            }
+                                        ]
+                          },
     "audio":  {
                   "title":  "The UK Data Centre Land Grab (Audio Overview)",
                   "description":  "Listen directly on this page to a plain-English audio overview examining why major UK data centre proposals are targeting rural areas like West Norfolk, how the 100 MW NSIP planning route works, and what the grid, farmland, water, and employment evidence shows.",

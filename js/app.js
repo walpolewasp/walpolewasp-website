@@ -236,6 +236,18 @@
 
       if (emptyState) emptyState.classList.add("is-hidden");
 
+      function renderProjectStatusUpdate(p) {
+        if (!p.statusUpdate || !p.statusUpdate.text) return "";
+        return (
+          '<div class="project-status-update">' +
+          (p.statusUpdate.heading
+            ? "<strong>" + escapeHtml(p.statusUpdate.heading) + ":</strong> "
+            : "") +
+          escapeHtml(p.statusUpdate.text) +
+          "</div>"
+        );
+      }
+
       function renderProjectRelatedLinks(p) {
         var links = [];
         if (p.relatedLinks && p.relatedLinks.length > 0) {
@@ -253,12 +265,23 @@
           '<div class="project-briefing-links">' +
           links
             .map(function (lnk) {
+              var isNewTab = lnk.newTab === true;
+              var attrs = isNewTab
+                ? ' target="_blank" rel="noopener noreferrer"'
+                : "";
+              var arrow = isNewTab ? " &#8599;" : " &rarr;";
+              var modifier = isNewTab ? " project-briefing-callout--doc" : "";
               return (
-                '<div class="project-briefing-callout"><a href="' +
+                '<div class="project-briefing-callout' +
+                modifier +
+                '"><a href="' +
                 escapeHtml(lnk.url) +
-                '">' +
+                '"' +
+                attrs +
+                ">" +
                 escapeHtml(lnk.label) +
-                " &rarr;</a></div>"
+                arrow +
+                "</a></div>"
               );
             })
             .join("") +
@@ -275,6 +298,7 @@
             })
             .join("");
 
+          var statusUpdateHtml = renderProjectStatusUpdate(p);
           var briefingCalloutHtml = renderProjectRelatedLinks(p);
 
           return (
@@ -306,7 +330,9 @@
             "<td>" +
             getDeadlineBadgeHtml(p) +
             "</td>" +
-            '<td><ul class="impact-list">' +
+            "<td>" +
+            statusUpdateHtml +
+            '<ul class="impact-list">' +
             impactsHtml +
             "</ul>" +
             briefingCalloutHtml +
@@ -328,6 +354,7 @@
             })
             .join("");
 
+          var statusUpdateHtml = renderProjectStatusUpdate(p);
           var briefingCalloutHtml = renderProjectRelatedLinks(p);
 
           return (
@@ -362,6 +389,7 @@
             renderOfficialLink(p) +
             "</dd></div>" +
             "</dl>" +
+            statusUpdateHtml +
             '<h3 style="font-size:0.95rem;">Key Local Impacts</h3>' +
             '<ul class="impact-list">' +
             impactsHtml +
@@ -1551,11 +1579,44 @@
           "</div>" +
           "</article>";
 
+        var officialDocsHtml = "";
+        if (
+          pack.officialDocuments &&
+          pack.officialDocuments.links &&
+          pack.officialDocuments.links.length > 0
+        ) {
+          var docLinksHtml = pack.officialDocuments.links
+            .map(function (docLink) {
+              return (
+                '<a class="btn btn--secondary btn--small" href="' +
+                escapeHtml(docLink.url) +
+                '" target="_blank" rel="noopener noreferrer">' +
+                escapeHtml(docLink.label) +
+                " &#8599;</a>"
+              );
+            })
+            .join("");
+
+          officialDocsHtml =
+            '<div class="callout callout--amber briefing-official-docs no-print">' +
+            "<h3>" +
+            escapeHtml(pack.officialDocuments.heading || "Official Case Documents") +
+            "</h3>" +
+            (pack.officialDocuments.summary
+              ? "<p>" + escapeHtml(pack.officialDocuments.summary) + "</p>"
+              : "") +
+            '<div class="briefing-official-docs__actions">' +
+            docLinksHtml +
+            "</div>" +
+            "</div>";
+        }
+
         return (
           '<div class="briefing-pack-stack">' +
           audioHtml +
           infographicHtml +
           noteHtml +
+          officialDocsHtml +
           "</div>"
         );
       })
